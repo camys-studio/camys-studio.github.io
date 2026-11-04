@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja" data-l="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — Camys Studio</title>
+<meta name="description" content="Camys Studio — schedule short videos to TikTok, Instagram, YouTube and Threads.">
+<link rel="icon" href="/icon.png"><style>
+  :root { --ink: #1d2330; --sub: #5b6478; --line: #e3e6ec; --bg: #fff; --soft: #f5f7fb; --brand: #2f5bea; --brand-ink: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--brand); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 760px; }
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+  nav a { text-decoration: none; }
+  .lang { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--sub); }
+  .btn { display: inline-block; background: var(--brand); color: var(--brand-ink); text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; }
+  .btn.ghost { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+  .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
+  .hero h1 { font-size: 40px; line-height: 1.25; margin: 0 0 8px; }
+  .hero .ja-name { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
+  .hero p.lead { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 24px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
+  ul.checks { padding-left: 20px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .doc { padding: 32px 0 48px; }
+  .doc h1 { font-size: 26px; } .doc h2 { font-size: 18px; margin-top: 28px; }
+  footer.bottom { border-top: 1px solid var(--line); padding: 20px 0 40px; font-size: 13px; color: var(--sub); }
+  footer.bottom .wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+  footer.bottom span { margin-right: auto; }
+  html[data-l="en"] [lang="ja"], html[data-l="ja"] [lang="en"] { display: none !important; }
+  @media (max-width: 560px) { .hero h1 { font-size: 30px; } }</style><script>
+  (function () {
+    var l; try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (!l) l = /^ja/i.test(navigator.language || '') ? 'ja' : 'en';
+    document.documentElement.setAttribute('data-l', l);
+    document.documentElement.lang = l;
+    window.toggleLang = function () {
+      var n = document.documentElement.getAttribute('data-l') === 'ja' ? 'en' : 'ja';
+      document.documentElement.setAttribute('data-l', n); document.documentElement.lang = n;
+      try { localStorage.setItem('lang', n); } catch (e) {}
+    };
+  })();</script></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="">Camys Studio</a>
+  <nav>
+    <a href="/#features"><span lang="ja">機能</span><span lang="en">Features</span></a>
+    <a href="/#how"><span lang="ja">使い方</span><span lang="en">How it works</span></a>
+    <a href="/#faq">FAQ</a>
+    <a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms</span></a>
+    <a href="/privacy-policy/"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a>
+    <a class="btn" style="padding:6px 14px" href="/app/"><span lang="ja">ログイン</span><span lang="en">Sign in</span></a>
+    <button class="lang" type="button" onclick="toggleLang()"><span lang="ja">English</span><span lang="en">日本語</span></button>
+  </nav>
+</div></header>
+<div class="wrap narrow doc"><div lang="ja">
+    <h1>利用規約</h1>
+    <p>この利用規約（以下「本規約」）は、Camys（キャマイズ）（以下「運営者」）が提供する「Camys Studio」（以下「本サービス」）の利用条件を定めるものです。本サービスを利用する方（以下「利用者」）は、本規約に同意したうえで本サービスを利用するものとします。</p>
+    <h2>第1条（本サービスの内容）</h2>
+    <p>本サービスは、利用者が連携したTikTok・Instagram・YouTube・Threadsのアカウントに対し、運営者と利用者が用意した動画を、指定した日時に各サービスへ送信する機能を提供します。TikTokへの送信は、TikTokアプリの受信箱への下書き送信、またはTikTokの審査を経て提供される直接投稿のいずれかです。</p>
+    <h2>第2条（アカウントの連携）</h2>
+    <p>利用者は、各サービスが提供する公式のログイン機能を通じて、自らが管理する権限を持つアカウントのみを連携するものとします。連携はいつでも解除できます。</p>
+    <h2>第3条（投稿内容と責任）</h2>
+    <p>利用者は、自らが必要な権利を持つコンテンツのみを本サービスで送信するものとし、TikTok・Instagram・YouTube・Threadsそれぞれの利用規約およびコミュニティガイドラインを遵守するものとします。投稿内容と予約日時は、アカウントの持ち主である利用者が確認・承認したうえで登録します。</p>
+    <h2>第4条（禁止事項）</h2>
+    <ul>
+      <li>法令、公序良俗、または各サービスの規約に反する行為</li>
+      <li>第三者の権利を侵害するコンテンツの送信</li>
+      <li>自らが管理する権限を持たないアカウントの連携</li>
+      <li>本サービスの運営を妨げる行為</li>
+    </ul>
+    <h2>第5条（サービスの変更・停止）</h2>
+    <p>本サービスはTikTok・Instagram／Threads（Meta）・YouTube（Google）が提供するAPIを利用しています。各サービス側の仕様変更、API提供の停止、障害等により、本サービスの全部または一部が予告なく利用できなくなることがあります。</p>
+    <h2>第6条（免責）</h2>
+    <p>運営者は、本サービスの利用により利用者に生じた損害について、運営者の故意または重大な過失による場合を除き、責任を負わないものとします。</p>
+    <h2>第7条（規約の変更）</h2>
+    <p>運営者は、必要に応じて本規約を変更できるものとします。変更後の規約は、本ページに掲載した時点から効力を生じます。</p>
+    <p>制定日：2026年10月26日　改定日：2026年11月4日</p>
+    <p>お問い合わせは、運営者の担当窓口までご連絡ください。</p></div><div lang="en">
+  <h1>Terms of Service</h1>
+  <p>These Terms of Service ("Terms") set out the conditions for using "Camys Studio" (the "Service") provided by Camys（キャマイズ） (the "Operator"). By using the Service, users ("Users") agree to these Terms.</p>
+  <h2>1. The Service</h2>
+  <p>The Service sends videos prepared by the Operator and Users to the TikTok, Instagram, YouTube and Threads accounts that Users have connected, at the date and time specified. For TikTok, videos are either sent to the TikTok app inbox as drafts, or posted directly after approval by TikTok.</p>
+  <h2>2. Connecting accounts</h2>
+  <p>Users may only connect accounts they are authorized to manage, through each platform's official login. Users can disconnect at any time.</p>
+  <h2>3. Content and responsibility</h2>
+  <p>Users may only send content they have the necessary rights to, and must comply with the terms of service and community guidelines of TikTok, Instagram, YouTube and Threads. The content and schedule of each post are reviewed and approved by the account owner.</p>
+  <h2>4. Prohibited conduct</h2>
+  <ul>
+    <li>Conduct that violates laws, public order or any platform's terms</li>
+    <li>Sending content that infringes the rights of others</li>
+    <li>Connecting accounts the User is not authorized to manage</li>
+    <li>Interfering with the operation of the Service</li>
+  </ul>
+  <h2>5. Changes and suspension</h2>
+  <p>The Service relies on APIs provided by TikTok, Instagram / Threads (Meta) and YouTube (Google). All or part of the Service may become unavailable without notice due to changes, discontinuation or outages of those APIs.</p>
+  <h2>6. Disclaimer</h2>
+  <p>Except in cases of intent or gross negligence, the Operator is not liable for damages arising from use of the Service.</p>
+  <h2>7. Changes to these Terms</h2>
+  <p>The Operator may change these Terms as needed. Revised Terms take effect when posted on this page.</p>
+  <p>Established: October 26, 2026 / Revised: November 4, 2026</p>
+  <p>Contact: <span lang="ja">担当窓口までご連絡ください。</span><span lang="en">please contact your Camys representative.</span></p></div></div>
+<footer class="bottom"><div class="wrap">
+  <span>© 2026 Camys Studio — <span lang="ja">運営：</span><span lang="en">Operated by </span>Camys（キャマイズ）</span>
+  <a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms of Service</span></a>
+  <a href="/privacy-policy/"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
+  <a href="/#contact"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a>
+</div></footer>
+</body></html>

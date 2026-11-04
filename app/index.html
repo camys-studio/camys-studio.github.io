@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja" data-l="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camys Studio</title><link rel="icon" href="/icon.png">
+<style>
+  :root { --ink: #1d2330; --sub: #5b6478; --line: #e3e6ec; --bg: #fff; --soft: #f5f7fb; --brand: #2f5bea; --brand-ink: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--brand); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 760px; }
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+  nav a { text-decoration: none; }
+  .lang { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--sub); }
+  .btn { display: inline-block; background: var(--brand); color: var(--brand-ink); text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; }
+  .btn.ghost { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+  .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
+  .hero h1 { font-size: 40px; line-height: 1.25; margin: 0 0 8px; }
+  .hero .ja-name { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
+  .hero p.lead { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 24px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
+  ul.checks { padding-left: 20px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .doc { padding: 32px 0 48px; }
+  .doc h1 { font-size: 26px; } .doc h2 { font-size: 18px; margin-top: 28px; }
+  footer.bottom { border-top: 1px solid var(--line); padding: 20px 0 40px; font-size: 13px; color: var(--sub); }
+  footer.bottom .wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+  footer.bottom span { margin-right: auto; }
+  html[data-l="en"] [lang="ja"], html[data-l="ja"] [lang="en"] { display: none !important; }
+  @media (max-width: 560px) { .hero h1 { font-size: 30px; } }
+  html, body { height: 100%; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  .login { max-width: 420px; margin: 0 auto; padding: 48px 16px; }
+  .login input { font: inherit; padding: 10px 12px; border: 1px solid #c9ced8; border-radius: 10px; width: 100%; }
+  .login button.go { font: inherit; background: var(--brand); color: #fff; border: 0; padding: 10px 20px; border-radius: 10px; margin-top: 12px; cursor: pointer; font-weight: 600; }
+</style><script>
+  (function () {
+    var l; try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (!l) l = /^ja/i.test(navigator.language || '') ? 'ja' : 'en';
+    document.documentElement.setAttribute('data-l', l);
+    document.documentElement.lang = l;
+    window.toggleLang = function () {
+      var n = document.documentElement.getAttribute('data-l') === 'ja' ? 'en' : 'ja';
+      document.documentElement.setAttribute('data-l', n); document.documentElement.lang = n;
+      try { localStorage.setItem('lang', n); } catch (e) {}
+    };
+  })();</script></head>
+<body>
+<div id="login" style="display:none">
+  <header class="top"><div class="wrap">
+    <a class="brand" href="/"><img src="/icon.png" alt="">Camys Studio</a>
+    <nav><a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms</span></a><a href="/privacy-policy/"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a>
+    <button class="lang" type="button" onclick="toggleLang()"><span lang="ja">English</span><span lang="en">日本語</span></button></nav>
+  </div></header>
+  <div class="login">
+    <h1><span lang="ja">ログイン</span><span lang="en">Sign in</span></h1>
+    <p><span lang="ja">担当者から受け取ったアクセスキーを入れてください。</span><span lang="en">Enter the access key you received from your Camys representative.</span></p>
+    <input id="key" type="password" autocomplete="off">
+    <button class="go" id="go"><span lang="ja">開く</span><span lang="en">Open</span></button>
+    <p style="font-size:13px;color:var(--sub);margin-top:24px"><a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms of Service</span></a> ・ <a href="/privacy-policy/"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a></p>
+  </div>
+</div>
+<script>
+  const GAS = "https://script.google.com/macros/s/AKfycbwTdJw0kUTAvf79o9Tm8HqDnaZppEAZ-cjP-eJUlPs-FS1otqr0rmn-6MVy_HLKn_J8/exec";
+  const K = 'camysStudioKey';
+  function open(key) {
+    const f = document.createElement('iframe');
+    f.src = GAS + '?k=' + encodeURIComponent(key);
+    f.allow = 'clipboard-write';
+    document.body.appendChild(f);
+  }
+  let key = '';
+  const m = location.hash.match(/k=([^&]+)/);
+  if (m) {
+    key = decodeURIComponent(m[1]);
+    try { localStorage.setItem(K, key); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+  } else {
+    try { key = localStorage.getItem(K) || ''; } catch (e) {}
+  }
+  if (key) open(key);
+  else {
+    document.getElementById('login').style.display = '';
+    document.getElementById('go').onclick = () => {
+      const v = document.getElementById('key').value.trim();
+      if (!v) return;
+      try { localStorage.setItem(K, v); } catch (e) {}
+      document.getElementById('login').style.display = 'none';
+      open(v);
+    };
+  }
+</script>
+</body></html>

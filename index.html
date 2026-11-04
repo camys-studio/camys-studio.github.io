@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja" data-l="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camys Studio</title>
+<meta name="description" content="Camys Studio — schedule short videos to TikTok, Instagram, YouTube and Threads.">
+<link rel="icon" href="/icon.png"><style>
+  :root { --ink: #1d2330; --sub: #5b6478; --line: #e3e6ec; --bg: #fff; --soft: #f5f7fb; --brand: #2f5bea; --brand-ink: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--brand); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 760px; }
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+  nav a { text-decoration: none; }
+  .lang { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--sub); }
+  .btn { display: inline-block; background: var(--brand); color: var(--brand-ink); text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; }
+  .btn.ghost { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+  .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
+  .hero h1 { font-size: 40px; line-height: 1.25; margin: 0 0 8px; }
+  .hero .ja-name { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
+  .hero p.lead { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 24px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
+  ul.checks { padding-left: 20px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .doc { padding: 32px 0 48px; }
+  .doc h1 { font-size: 26px; } .doc h2 { font-size: 18px; margin-top: 28px; }
+  footer.bottom { border-top: 1px solid var(--line); padding: 20px 0 40px; font-size: 13px; color: var(--sub); }
+  footer.bottom .wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+  footer.bottom span { margin-right: auto; }
+  html[data-l="en"] [lang="ja"], html[data-l="ja"] [lang="en"] { display: none !important; }
+  @media (max-width: 560px) { .hero h1 { font-size: 30px; } }</style><script>
+  (function () {
+    var l; try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (!l) l = /^ja/i.test(navigator.language || '') ? 'ja' : 'en';
+    document.documentElement.setAttribute('data-l', l);
+    document.documentElement.lang = l;
+    window.toggleLang = function () {
+      var n = document.documentElement.getAttribute('data-l') === 'ja' ? 'en' : 'ja';
+      document.documentElement.setAttribute('data-l', n); document.documentElement.lang = n;
+      try { localStorage.setItem('lang', n); } catch (e) {}
+    };
+  })();</script></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="">Camys Studio</a>
+  <nav>
+    <a href="/#features"><span lang="ja">機能</span><span lang="en">Features</span></a>
+    <a href="/#how"><span lang="ja">使い方</span><span lang="en">How it works</span></a>
+    <a href="/#faq">FAQ</a>
+    <a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms</span></a>
+    <a href="/privacy-policy/"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a>
+    <a class="btn" style="padding:6px 14px" href="/app/"><span lang="ja">ログイン</span><span lang="en">Sign in</span></a>
+    <button class="lang" type="button" onclick="toggleLang()"><span lang="ja">English</span><span lang="en">日本語</span></button>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Camys Studio</h1>
+  <p class="ja-name">キャマイズ　スタジオ</p>
+  <p class="lead"><span lang="ja">ショート動画を、TikTok・Instagram・YouTube・Threads へ。予約した日時に、ひとつの画面からまとめて投稿します。</span><span lang="en">Schedule your short videos to TikTok, Instagram, YouTube and Threads — and publish them at the time you choose, all from one place.</span></p>
+  <div class="cta">
+    <a class="btn" href="/app/"><span lang="ja">ログイン</span><span lang="en">Sign in</span></a>
+    <a class="btn ghost" href="#how"><span lang="ja">使い方を見る</span><span lang="en">See how it works</span></a>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2><span lang="ja">Camys Studio とは</span><span lang="en">What is Camys Studio?</span></h2>
+  <div lang="ja"><p>Camys Studio は、Camys（キャマイズ） がショート動画の制作・運用を支援している店舗・企業・クリエイターの皆さまのための予約投稿サービスです。ご自身のアカウントを各サービスの公式ログインで連携すると、制作した動画を予約した日時に、選んだサービスへ投稿します。</p></div><div lang="en"><p>Camys Studio is a scheduling service for the stores, companies and creators whose short-form videos are produced and managed by Camys（キャマイズ）. Each user connects their own accounts through each platform's official login, and Camys Studio posts the prepared videos to the selected platforms at the scheduled date and time.</p></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2><span lang="ja">対応しているサービス</span><span lang="en">Supported platforms</span></h2>
+  <div class="grid">
+    <div class="card"><h3>TikTok</h3><p><span lang="ja">TikTok公式の Content Posting API で、連携したアカウントに直接投稿します。公開範囲やコメント等の許可は、投稿のたびにアカウントの持ち主が選びます。</span><span lang="en">Posts directly to the connected account with TikTok's official Content Posting API. The account owner chooses the privacy level and interaction settings for every post.</span></p></div>
+    <div class="card"><h3>Instagram</h3><p><span lang="ja">リールとして予約した日時に公開します（Instagram API）。サムネイルの場面や画像も指定できます。</span><span lang="en">Publishes as a Reel at the scheduled time (Instagram API). You can pick a cover frame or image.</span></p></div>
+    <div class="card"><h3>YouTube</h3><p><span lang="ja">動画をアップロードし、予約した日時に公開します（YouTube Data API）。公開・限定公開・非公開を選べます。</span><span lang="en">Uploads the video and publishes it at the scheduled time (YouTube Data API). Public, unlisted or private.</span></p></div>
+    <div class="card"><h3>Threads</h3><p><span lang="ja">動画の投稿として、予約した日時に公開します（Threads API）。</span><span lang="en">Publishes a video post at the scheduled time (Threads API).</span></p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2><span lang="ja">使い方</span><span lang="en">How it works</span></h2>
+  <ol class="steps">
+    <li><span lang="ja"><b>アカウントを連携</b><br>TikTok・Instagram・YouTube・Threads の公式ログイン画面で、投稿を許可します。パスワードを当サービスに預ける必要はありません。</span><span lang="en"><b>Connect your accounts</b><br>Authorize posting on each platform's official login screen. You never share your password with us.</span></li>
+    <li><span lang="ja"><b>動画とキャプションを用意</b><br>動画をアップロードし、キャプションとハッシュタグを入力します。投稿前に動画をプレビューで確認できます。</span><span lang="en"><b>Add your video and caption</b><br>Upload the video and write the caption and hashtags. You can preview the video before posting.</span></li>
+    <li><span lang="ja"><b>日時と投稿先ごとの設定を選ぶ</b><br>TikTok では、投稿先アカウント名を確認し、公開範囲・コメント／デュエット／ステッチの許可・商用コンテンツの開示を選び、TikTok の音楽利用確認に同意します。</span><span lang="en"><b>Choose the time and per-platform settings</b><br>For TikTok you see the account nickname, choose the privacy level, allow comments / duet / stitch, disclose commercial content if needed, and agree to TikTok's Music Usage Confirmation.</span></li>
+    <li><span lang="ja"><b>予約した日時に自動で投稿</b><br>投稿の状況（待機中・処理中・完了）は予約一覧で確認できます。TikTok への反映には数分かかることがあります。</span><span lang="en"><b>Posted automatically</b><br>Track each post's status (waiting, processing, done) in your schedule list. TikTok may take a few minutes to show the post.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span lang="ja">TikTok への投稿は、アカウントの持ち主が決めます</span><span lang="en">You stay in control of every TikTok post</span></h2>
+  <div lang="ja"><ul class="checks">
+      <li>投稿のたびに、投稿先のアカウント名（ニックネーム）を表示します。</li>
+      <li>公開範囲には初期値がなく、アカウントで選べる範囲の中から本人が選びます。</li>
+      <li>コメント・デュエット・ステッチの許可は初期状態でオフ。アカウント側で無効にしている機能は選べません。</li>
+      <li>商用コンテンツ（自社ブランド・ブランドコンテンツ）の開示を選べます。</li>
+      <li>投稿ボタンの手前で、TikTok の音楽利用確認（ブランドコンテンツの場合はブランドコンテンツポリシーも）への同意を表示します。</li>
+      <li>動画に透かしや宣伝文を勝手に足すことはありません。</li>
+    </ul></div><div lang="en"><ul class="checks">
+      <li>The connected account's nickname is shown on every post.</li>
+      <li>The privacy level has no default — the owner picks one of the options their account allows.</li>
+      <li>Comments, Duet and Stitch are off by default, and features disabled on the account cannot be turned on.</li>
+      <li>Commercial content can be disclosed as "Your brand" or "Branded content".</li>
+      <li>Before posting, users agree to TikTok's Music Usage Confirmation (and the Branded Content Policy when applicable).</li>
+      <li>We never add watermarks or promotional text to your videos.</li>
+    </ul></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span lang="ja">データの扱い</span><span lang="en">Your data</span></h2>
+  <div lang="ja"><p>連携に使うトークン、動画、キャプション、予約日時は、投稿とその状況確認のためだけに使い、広告などには使いません。保存先は Google のクラウド（Google Apps Script・Google ドライブ）です。連携は各サービスの設定からいつでも解除でき、保存している情報の削除も依頼できます。詳しくは<a href="/privacy-policy/">プライバシーポリシー</a>をご覧ください。</p></div><div lang="en"><p>Access tokens, videos, captions and schedules are used only to publish your posts and check their status — never for advertising. Data is stored on Google Cloud (Google Apps Script and Google Drive). You can disconnect at any time from each platform's settings and request deletion of your data. See our <a href="/privacy-policy/">Privacy Policy</a>.</p></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2><span lang="ja">よくある質問</span><span lang="en">FAQ</span></h2>
+  <details><summary><span lang="ja">誰が使えますか？</span><span lang="en">Who can use it?</span></summary><div lang="ja"><p>Camys（キャマイズ） がショート動画の運用を支援しているお客さまと、その担当者です。ログインには担当者からお渡しするアクセスキーを使います。</p></div><div lang="en"><p>Clients of Camys（キャマイズ）'s short-video service and their Camys representatives. Sign-in uses an access key provided by your representative.</p></div></details>
+  <details><summary><span lang="ja">料金はかかりますか？</span><span lang="en">Does it cost anything?</span></summary><div lang="ja"><p>Camys（キャマイズ） のショート動画運用サービスの一部として提供しています。</p></div><div lang="en"><p>It is provided as part of Camys（キャマイズ）'s short-video management service.</p></div></details>
+  <details><summary><span lang="ja">連携を解除するには？</span><span lang="en">How do I disconnect?</span></summary><div lang="ja"><p>TikTok は「設定とプライバシー」→「セキュリティと権限」→「アプリとサービスの権限」、Instagram は「設定とアクティビティ」→「ウェブサイトのアクセス許可」、YouTube は Google アカウントの「サードパーティ製のアプリとサービスへの接続」、Threads は「設定」→「アカウント」→「ウェブサイトのアクセス許可」から解除できます。</p></div><div lang="en"><p>TikTok: Settings and privacy → Security and permissions → App permissions. Instagram: Settings and activity → Website permissions. YouTube: your Google Account → Third-party apps & services. Threads: Settings → Account → Website permissions.</p></div></details>
+  <details><summary><span lang="ja">予約した時刻ちょうどに投稿されますか？</span><span lang="en">Is the post published exactly on time?</span></summary><div lang="ja"><p>10分ごとの定期処理で送るため、予約時刻から最大10分ほどで投稿されます。YouTube の「公開」は YouTube の予約公開を使うので時刻どおりです。</p></div><div lang="en"><p>Posts are sent by a job that runs every 10 minutes, so they go out within about 10 minutes of the scheduled time. Public YouTube videos use YouTube's own scheduled publishing and go live on time.</p></div></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></h2>
+  <p><span lang="ja">運営：</span><span lang="en">Operator: </span>Camys（キャマイズ）<br><span lang="ja">お問い合わせ：</span><span lang="en">Contact: </span><span lang="ja">担当窓口までご連絡ください。</span><span lang="en">please contact your Camys representative.</span></p>
+</div></section>
+<footer class="bottom"><div class="wrap">
+  <span>© 2026 Camys Studio — <span lang="ja">運営：</span><span lang="en">Operated by </span>Camys（キャマイズ）</span>
+  <a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms of Service</span></a>
+  <a href="/privacy-policy/"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
+  <a href="/#contact"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a>
+</div></footer>
+</body></html>

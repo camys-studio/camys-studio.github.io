@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camys Studio</title><style>
+  :root { --ink: #1d2330; --sub: #5b6478; --line: #e3e6ec; --bg: #fff; --soft: #f5f7fb; --brand: #2f5bea; --brand-ink: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--brand); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 760px; }
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+  nav a { text-decoration: none; }
+  .lang { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--sub); }
+  .btn { display: inline-block; background: var(--brand); color: var(--brand-ink); text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; }
+  .btn.ghost { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+  .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
+  .hero h1 { font-size: 40px; line-height: 1.25; margin: 0 0 8px; }
+  .hero .ja-name { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
+  .hero p.lead { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 24px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
+  ul.checks { padding-left: 20px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .doc { padding: 32px 0 48px; }
+  .doc h1 { font-size: 26px; } .doc h2 { font-size: 18px; margin-top: 28px; }
+  footer.bottom { border-top: 1px solid var(--line); padding: 20px 0 40px; font-size: 13px; color: var(--sub); }
+  footer.bottom .wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+  footer.bottom span { margin-right: auto; }
+  html[data-l="en"] [lang="ja"], html[data-l="ja"] [lang="en"] { display: none !important; }
+  @media (max-width: 560px) { .hero h1 { font-size: 30px; } }</style></head>
+<body><div class="wrap" style="padding:48px 16px"><p>接続しています… / Connecting…</p></div>
+<script>location.replace("https://script.google.com/macros/s/AKfycbwTdJw0kUTAvf79o9Tm8HqDnaZppEAZ-cjP-eJUlPs-FS1otqr0rmn-6MVy_HLKn_J8/exec" + location.search);</script>
+</body></html>
