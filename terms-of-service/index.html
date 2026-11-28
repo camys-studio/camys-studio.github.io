@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja" data-l="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Service — Camys Studio</title>
-<meta name="description" content="Camys Studio — schedule short videos to TikTok, Instagram, YouTube and Threads.">
+<meta name="description" content="Camys Studio — free short-video scheduling for creators and small businesses. Schedule and publish to your own TikTok account.">
 <link rel="icon" href="/icon.png"><style>
   :root { --ink: #1d2330; --sub: #5b6478; --line: #e3e6ec; --bg: #fff; --soft: #f5f7fb; --brand: #2f5bea; --brand-ink: #fff; }
   * { box-sizing: border-box; }
@@ -9,7 +9,7 @@
   a { color: var(--brand); }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
   .narrow { max-width: 760px; }
-  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
   header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
   .brand img { width: 32px; height: 32px; border-radius: 8px; }
@@ -21,18 +21,23 @@
   .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
   .hero h1 { font-size: 40px; line-height: 1.25; margin: 0 0 8px; }
   .hero .ja-name { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
-  .hero p.lead { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+  .hero p.lead { font-size: 18px; max-width: 660px; margin: 0 0 24px; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .sub { color: var(--sub); font-size: 14px; margin-top: 14px; }
   section { padding: 40px 0; border-top: 1px solid var(--line); }
   section h2 { font-size: 24px; margin: 0 0 16px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
   .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
   .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  .tag.on { background: #e6f6ed; color: #1c8a4d; } .tag.soon { background: #fff4dc; color: #8a6100; }
   ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
   ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
   ul.checks { padding-left: 20px; }
+  .price { border: 2px solid var(--brand); border-radius: 16px; padding: 20px 22px; max-width: 520px; }
+  .price .big { font-size: 32px; font-weight: 700; }
   details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   .doc { padding: 32px 0 48px; }
@@ -59,62 +64,126 @@
   <nav>
     <a href="/#features"><span lang="ja">機能</span><span lang="en">Features</span></a>
     <a href="/#how"><span lang="ja">使い方</span><span lang="en">How it works</span></a>
+    <a href="/#pricing"><span lang="ja">料金</span><span lang="en">Pricing</span></a>
     <a href="/#faq">FAQ</a>
     <a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms</span></a>
     <a href="/privacy-policy/"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a>
-    <a class="btn" style="padding:6px 14px" href="/app/"><span lang="ja">ログイン</span><span lang="en">Sign in</span></a>
+    <a class="btn" style="padding:6px 14px" href="/app/"><span lang="ja">無料ではじめる</span><span lang="en">Get started free</span></a>
     <button class="lang" type="button" onclick="toggleLang()"><span lang="ja">English</span><span lang="en">日本語</span></button>
   </nav>
 </div></header>
 <div class="wrap narrow doc"><div lang="ja">
-    <h1>利用規約</h1>
-    <p>この利用規約（以下「本規約」）は、Camys（キャマイズ）（以下「運営者」）が提供する「Camys Studio」（以下「本サービス」）の利用条件を定めるものです。本サービスを利用する方（以下「利用者」）は、本規約に同意したうえで本サービスを利用するものとします。</p>
-    <h2>第1条（本サービスの内容）</h2>
-    <p>本サービスは、利用者が連携したTikTok・Instagram・YouTube・Threadsのアカウントに対し、運営者と利用者が用意した動画を、指定した日時に各サービスへ送信する機能を提供します。TikTokへの送信は、TikTokアプリの受信箱への下書き送信、またはTikTokの審査を経て提供される直接投稿のいずれかです。</p>
-    <h2>第2条（アカウントの連携）</h2>
-    <p>利用者は、各サービスが提供する公式のログイン機能を通じて、自らが管理する権限を持つアカウントのみを連携するものとします。連携はいつでも解除できます。</p>
-    <h2>第3条（投稿内容と責任）</h2>
-    <p>利用者は、自らが必要な権利を持つコンテンツのみを本サービスで送信するものとし、TikTok・Instagram・YouTube・Threadsそれぞれの利用規約およびコミュニティガイドラインを遵守するものとします。投稿内容と予約日時は、アカウントの持ち主である利用者が確認・承認したうえで登録します。</p>
-    <h2>第4条（禁止事項）</h2>
-    <ul>
-      <li>法令、公序良俗、または各サービスの規約に反する行為</li>
-      <li>第三者の権利を侵害するコンテンツの送信</li>
-      <li>自らが管理する権限を持たないアカウントの連携</li>
-      <li>本サービスの運営を妨げる行為</li>
-    </ul>
-    <h2>第5条（サービスの変更・停止）</h2>
-    <p>本サービスはTikTok・Instagram／Threads（Meta）・YouTube（Google）が提供するAPIを利用しています。各サービス側の仕様変更、API提供の停止、障害等により、本サービスの全部または一部が予告なく利用できなくなることがあります。</p>
-    <h2>第6条（免責）</h2>
-    <p>運営者は、本サービスの利用により利用者に生じた損害について、運営者の故意または重大な過失による場合を除き、責任を負わないものとします。</p>
-    <h2>第7条（規約の変更）</h2>
-    <p>運営者は、必要に応じて本規約を変更できるものとします。変更後の規約は、本ページに掲載した時点から効力を生じます。</p>
-    <p>制定日：2026年10月26日　改定日：2026年11月4日</p>
-    <p>お問い合わせは、運営者の担当窓口までご連絡ください。</p></div><div lang="en">
-  <h1>Terms of Service</h1>
-  <p>These Terms of Service ("Terms") set out the conditions for using "Camys Studio" (the "Service") provided by Camys（キャマイズ） (the "Operator"). By using the Service, users ("Users") agree to these Terms.</p>
-  <h2>1. The Service</h2>
-  <p>The Service sends videos prepared by the Operator and Users to the TikTok, Instagram, YouTube and Threads accounts that Users have connected, at the date and time specified. For TikTok, videos are either sent to the TikTok app inbox as drafts, or posted directly after approval by TikTok.</p>
-  <h2>2. Connecting accounts</h2>
-  <p>Users may only connect accounts they are authorized to manage, through each platform's official login. Users can disconnect at any time.</p>
-  <h2>3. Content and responsibility</h2>
-  <p>Users may only send content they have the necessary rights to, and must comply with the terms of service and community guidelines of TikTok, Instagram, YouTube and Threads. The content and schedule of each post are reviewed and approved by the account owner.</p>
-  <h2>4. Prohibited conduct</h2>
+  <h1>利用規約</h1>
+  <p>この利用規約（以下「本規約」）は、株式会社Camys（以下「運営者」）が提供するショート動画の予約投稿サービス「Camys Studio」（以下「本サービス」）の利用条件を定めるものです。本サービスを利用する方（以下「利用者」）は、本規約と<a href="/privacy-policy/">プライバシーポリシー</a>に同意したうえで本サービスを利用するものとします。</p>
+  <h2>第1条（本サービスの内容）</h2>
+  <p>本サービスは、利用者が自ら管理するSNSアカウントを各SNSの公式の認証画面で連携し、利用者が用意した動画を、利用者が指定した日時と設定で、そのアカウントに投稿する機能を提供します。現在はTikTokへの直接投稿に対応しています。Instagram・YouTube・Threadsへの対応は、各SNSの確認が済みしだい順次開始します。</p>
+  <h2>第2条（利用登録）</h2>
+  <ol>
+    <li>利用者は、Googleアカウントでログインし、本規約とプライバシーポリシーに同意することで登録できます。</li>
+    <li>未成年の方は、保護者の同意を得たうえでご利用ください。また、連携する各SNSが定める年齢などの条件を満たす必要があります。</li>
+    <li>利用者は、自らのGoogleアカウントを自己の責任で管理し、第三者に利用させてはなりません。</li>
+  </ol>
+  <h2>第3条（SNSアカウントの連携）</h2>
+  <ol>
+    <li>利用者は、自らが所有するアカウント、または所有者から管理を正当に任されたアカウントだけを連携できます。</li>
+    <li>連携は各SNSの公式の認証画面で行います。運営者が利用者のSNSのパスワードを預かることはありません。</li>
+    <li>利用者は、本サービスの画面または各SNSの設定から、いつでも連携を解除できます。</li>
+  </ol>
+  <h2>第4条（投稿内容と責任）</h2>
+  <ol>
+    <li>利用者は、自らが必要な権利を持つ動画・文章だけを投稿するものとします。</li>
+    <li>投稿する内容・公開範囲・コメント等の許可・商用コンテンツの開示・投稿日時は、利用者が自ら確認して決めます。本サービスが利用者の動画に透かしや宣伝文を加えることはありません。</li>
+    <li>利用者は、TikTokの利用規約・コミュニティガイドライン・音楽の使用に関する確認（Music Usage Confirmation）・ブランドコンテンツポリシーなど、投稿先のSNSの定めを守るものとします。</li>
+  </ol>
+  <h2>第5条（料金と利用の上限）</h2>
+  <ol>
+    <li>本サービスは無料でご利用いただけます。</li>
+    <li>サービスを安定して提供するため、1人1日5本まで（投稿先ごとに1本と数えます）、動画1本あたり500MBまでなどの上限があります。上限は、本サービスのページでお知らせしたうえで変更することがあります。</li>
+    <li>各SNSの側にも投稿数などの上限があり、その上限に達した場合は投稿できないことがあります。</li>
+  </ol>
+  <h2>第6条（禁止事項）</h2>
+  <p>利用者は、次の行為をしてはなりません。</p>
   <ul>
-    <li>Conduct that violates laws, public order or any platform's terms</li>
-    <li>Sending content that infringes the rights of others</li>
-    <li>Connecting accounts the User is not authorized to manage</li>
-    <li>Interfering with the operation of the Service</li>
+    <li>法令、公序良俗、または投稿先のSNSの規約に反する行為</li>
+    <li>第三者の著作権・肖像権・プライバシーなどの権利を侵害する動画や文章の投稿</li>
+    <li>管理する権限のない他人のSNSアカウントを連携すること、他人になりすますこと</li>
+    <li>スパム・同じ内容の大量投稿など、SNSの健全な利用を妨げる行為</li>
+    <li>本サービスへの不正アクセス、過度な負荷をかける行為、自動化による大量登録</li>
+    <li>その他、運営者が不適切と判断する行為</li>
   </ul>
-  <h2>5. Changes and suspension</h2>
-  <p>The Service relies on APIs provided by TikTok, Instagram / Threads (Meta) and YouTube (Google). All or part of the Service may become unavailable without notice due to changes, discontinuation or outages of those APIs.</p>
-  <h2>6. Disclaimer</h2>
-  <p>Except in cases of intent or gross negligence, the Operator is not liable for damages arising from use of the Service.</p>
-  <h2>7. Changes to these Terms</h2>
-  <p>The Operator may change these Terms as needed. Revised Terms take effect when posted on this page.</p>
-  <p>Established: October 26, 2026 / Revised: November 4, 2026</p>
-  <p>Contact: <span lang="ja">担当窓口までご連絡ください。</span><span lang="en">please contact your Camys representative.</span></p></div></div>
+  <h2>第7条（利用の停止）</h2>
+  <p>運営者は、利用者が本規約に違反した場合、事前の通知なく、その利用者の利用の停止や登録の削除を行うことがあります。</p>
+  <h2>第8条（サービスの変更・中断・終了）</h2>
+  <p>本サービスは、TikTok・Meta（Instagram・Threads）・Google（YouTube）が提供するAPIを利用しています。各SNSの仕様変更・提供停止・障害などにより、本サービスの全部または一部を予告なく変更・中断することがあります。本サービスを終了する場合は、できるかぎり事前に本サービスのページでお知らせします。</p>
+  <h2>第9条（退会）</h2>
+  <p>利用者は、本サービスの「アカウント」画面からいつでも退会できます。退会すると、プライバシーポリシーに定めるとおり、利用者の情報・予約・連携・動画を削除します。</p>
+  <h2>第10条（免責）</h2>
+  <ol>
+    <li>運営者は、投稿の遅れや失敗、各SNSの側での処理・表示について、できるかぎり状況をお知らせしますが、結果を保証するものではありません。</li>
+    <li>運営者は、本サービスの利用により利用者に生じた損害について、運営者の故意または重大な過失による場合を除き、責任を負いません。</li>
+  </ol>
+  <h2>第11条（規約の変更）</h2>
+  <p>運営者は、必要に応じて本規約を変更できます。変更後の規約は本ページに掲載した時点から効力を生じます。重要な変更の場合は、次にログインしたときに改めて同意をお願いします。</p>
+  <h2>第12条（準拠法・管轄）</h2>
+  <p>本規約は日本法に従って解釈されます。本サービスに関して紛争が生じた場合は、運営者の本店所在地を管轄する地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+  <p>制定日：2026年11月28日</p>
+  <p>運営者：株式会社Camys<br>お問い合わせ：<a href="mailto:popokaira1220@gmail.com">popokaira1220@gmail.com</a></p></div><div lang="en">
+  <h1>Terms of Service</h1>
+  <p>These Terms of Service (the "Terms") set out the conditions for using "Camys Studio" (the "Service"), a short-video scheduling service provided by Camys Inc. (the "Operator"). By using the Service, you ("User") agree to these Terms and our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+  <h2>1. The Service</h2>
+  <p>The Service lets Users connect social media accounts they manage through each platform's official authorization screen, and publish videos they have prepared to those accounts at the date, time and settings they choose. Direct posting to TikTok is available now. Support for Instagram, YouTube and Threads will be added as each platform's review is completed.</p>
+  <h2>2. Registration</h2>
+  <ol>
+    <li>You can register by signing in with a Google account and agreeing to these Terms and the Privacy Policy.</li>
+    <li>If you are a minor, please obtain your parent's or guardian's consent. You must also meet the age and other requirements of each platform you connect.</li>
+    <li>You are responsible for keeping your Google account secure and must not let others use it.</li>
+  </ol>
+  <h2>3. Connecting social media accounts</h2>
+  <ol>
+    <li>You may only connect accounts you own, or accounts whose owner has properly authorized you to manage them.</li>
+    <li>Accounts are connected on each platform's official authorization screen. We never ask for or store your social media passwords.</li>
+    <li>You can disconnect at any time from the Service or from each platform's settings.</li>
+  </ol>
+  <h2>4. Your content and responsibility</h2>
+  <ol>
+    <li>You may only post videos and text you have the necessary rights to.</li>
+    <li>You decide and confirm the content, privacy level, interaction settings, commercial content disclosure and schedule of every post. The Service never adds watermarks or promotional text to your videos.</li>
+    <li>You must comply with the rules of each platform, including TikTok's Terms of Service, Community Guidelines, Music Usage Confirmation and Branded Content Policy.</li>
+  </ol>
+  <h2>5. Price and usage limits</h2>
+  <ol>
+    <li>The Service is free of charge.</li>
+    <li>To keep the Service stable, there are limits such as 5 posts per user per day (each destination counts as one post) and 500 MB per video. We may change these limits after announcing it on the Service's pages.</li>
+    <li>Each platform also has its own limits; posts may fail when those limits are reached.</li>
+  </ol>
+  <h2>6. Prohibited conduct</h2>
+  <ul>
+    <li>Violating laws, public order or the terms of any platform</li>
+    <li>Posting content that infringes the rights of others, including copyright, portrait and privacy rights</li>
+    <li>Connecting accounts you are not authorized to manage, or impersonating others</li>
+    <li>Spam, mass posting of identical content, or other conduct that harms the platforms</li>
+    <li>Unauthorized access, placing excessive load on the Service, or automated mass registration</li>
+    <li>Any other conduct the Operator reasonably considers inappropriate</li>
+  </ul>
+  <h2>7. Suspension</h2>
+  <p>If a User violates these Terms, the Operator may suspend the User's access or delete the registration without prior notice.</p>
+  <h2>8. Changes, interruption and termination</h2>
+  <p>The Service relies on APIs provided by TikTok, Meta (Instagram, Threads) and Google (YouTube). All or part of the Service may change or be interrupted without notice due to changes, discontinuation or outages of those APIs. If we end the Service, we will announce it on our pages in advance whenever possible.</p>
+  <h2>9. Deleting your account</h2>
+  <p>You can delete your account at any time from the "Account" screen. When you do, we delete your information, schedules, connections and videos as described in the Privacy Policy.</p>
+  <h2>10. Disclaimer</h2>
+  <ol>
+    <li>We keep you informed of the status of each post, but we do not guarantee that posts will be published on time or processed by each platform as expected.</li>
+    <li>Except in cases of intent or gross negligence, the Operator is not liable for damages arising from use of the Service.</li>
+  </ol>
+  <h2>11. Changes to these Terms</h2>
+  <p>We may change these Terms as needed. Revised Terms take effect when posted on this page. For important changes, we will ask for your consent again the next time you sign in.</p>
+  <h2>12. Governing law and jurisdiction</h2>
+  <p>These Terms are governed by the laws of Japan. The district court having jurisdiction over the Operator's head office shall be the exclusive court of first instance for any dispute.</p>
+  <p>Established: November 28, 2026</p>
+  <p>Operator: Camys Inc.<br>Contact: <a href="mailto:popokaira1220@gmail.com">popokaira1220@gmail.com</a></p></div></div>
 <footer class="bottom"><div class="wrap">
-  <span>© 2026 Camys Studio — <span lang="ja">運営：</span><span lang="en">Operated by </span>Camys（キャマイズ）</span>
+  <span>© 2026 Camys Studio — <span lang="ja">運営：</span><span lang="en">Operated by </span><span lang="ja">株式会社Camys</span><span lang="en">Camys Inc.</span></span>
   <a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms of Service</span></a>
   <a href="/privacy-policy/"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
   <a href="/#contact"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a>

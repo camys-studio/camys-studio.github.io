@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="ja" data-l="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camys Studio</title><link rel="icon" href="/icon.png">
-<style>
+<title>Camys Studio — App</title>
+<meta name="description" content="Camys Studio app: sign in with Google, connect TikTok and schedule your videos.">
+<link rel="icon" href="/icon.png"><style>
   :root { --ink: #1d2330; --sub: #5b6478; --line: #e3e6ec; --bg: #fff; --soft: #f5f7fb; --brand: #2f5bea; --brand-ink: #fff; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
   a { color: var(--brand); }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
   .narrow { max-width: 760px; }
-  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
   header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
   .brand img { width: 32px; height: 32px; border-radius: 8px; }
@@ -20,18 +21,23 @@
   .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
   .hero h1 { font-size: 40px; line-height: 1.25; margin: 0 0 8px; }
   .hero .ja-name { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
-  .hero p.lead { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+  .hero p.lead { font-size: 18px; max-width: 660px; margin: 0 0 24px; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .sub { color: var(--sub); font-size: 14px; margin-top: 14px; }
   section { padding: 40px 0; border-top: 1px solid var(--line); }
   section h2 { font-size: 24px; margin: 0 0 16px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
   .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
   .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  .tag.on { background: #e6f6ed; color: #1c8a4d; } .tag.soon { background: #fff4dc; color: #8a6100; }
   ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
   ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
   ul.checks { padding-left: 20px; }
+  .price { border: 2px solid var(--brand); border-radius: 16px; padding: 20px 22px; max-width: 520px; }
+  .price .big { font-size: 32px; font-weight: 700; }
   details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   .doc { padding: 32px 0 48px; }
@@ -40,12 +46,71 @@
   footer.bottom .wrap { display: flex; gap: 16px; flex-wrap: wrap; }
   footer.bottom span { margin-right: auto; }
   html[data-l="en"] [lang="ja"], html[data-l="ja"] [lang="en"] { display: none !important; }
-  @media (max-width: 560px) { .hero h1 { font-size: 30px; } }
-  html, body { height: 100%; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  .login { max-width: 420px; margin: 0 auto; padding: 48px 16px; }
-  .login input { font: inherit; padding: 10px 12px; border: 1px solid #c9ced8; border-radius: 10px; width: 100%; }
-  .login button.go { font: inherit; background: var(--brand); color: #fff; border: 0; padding: 10px 20px; border-radius: 10px; margin-top: 12px; cursor: pointer; font-weight: 600; }
+  @media (max-width: 560px) { .hero h1 { font-size: 30px; } }/* 公開版の画面（/app/）。サイトの共通の見た目（build.js の CSS）に足す分 */
+.app-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-top: 8px; }
+.app-tabs::-webkit-scrollbar { display: none; }
+.app-tabs button { border: 0; background: none; color: var(--sub); padding: 10px 12px; font: inherit; font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.app-tabs button.on { color: var(--ink); border-bottom-color: var(--brand); font-weight: 600; }
+main.app { padding-top: 16px; padding-bottom: 48px; }
+.who { color: var(--sub); font-size: 13px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linkbtn { border: 0; background: none; color: var(--brand); font: inherit; font-size: 14px; cursor: pointer; padding: 0; }
+.panel { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+.panel h3 { margin: 0 0 4px; font-size: 16px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--sub); font-size: 13px; }
+.small { font-size: 12px; }
+.ttl { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cap { white-space: pre-wrap; color: var(--sub); font-size: 13px; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--soft); white-space: nowrap; }
+.b-waiting { color: var(--sub); } .b-sending, .b-processing { color: var(--brand); }
+.b-done, .b-scheduled, .b-on { color: #1c8a4d; } .b-error { color: #c62f3a; } .b-soon { color: #8a6100; }
+.pf { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line); white-space: nowrap; }
+.note { font-size: 13px; margin-top: 6px; } .note.err { color: #c62f3a; }
+.app label.f { display: block; font-weight: 600; margin: 16px 0 6px; font-size: 14px; }
+.app label.f .muted { font-weight: 400; }
+.app input[type=text], .app input[type=email], .app input[type=number], .app select, .app textarea {
+  width: 100%; padding: 9px 10px; border: 1px solid #c9ced8; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 15px;
+}
+.app textarea { min-height: 110px; resize: vertical; }
+.app .btn { border: 1px solid var(--brand); cursor: pointer; font: inherit; font-size: 14px; padding: 8px 16px; }
+.app .btn.ghost { background: #fff; color: var(--brand); }
+.app .btn.sm { padding: 4px 10px; font-size: 13px; font-weight: 500; }
+.app .btn.danger { background: #fff; color: #c62f3a; border-color: #e5b3b8; }
+.app .btn:disabled { opacity: .5; cursor: default; }
+.chips { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.chips button { border: 1px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.chips button.on { color: var(--ink); border-color: var(--ink); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+.seg button { border: 0; background: #fff; color: var(--sub); padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.seg button.on { background: var(--soft); color: var(--ink); font-weight: 600; }
+.checks label { display: inline-flex; align-items: center; gap: 6px; margin: 6px 16px 0 0; font-size: 14px; }
+.drop { border: 1.5px dashed #c9ced8; border-radius: 10px; padding: 18px; text-align: center; color: var(--sub); cursor: pointer; }
+.drop.has { border-style: solid; color: var(--ink); }
+.progress { height: 6px; background: var(--soft); border-radius: 999px; overflow: hidden; margin-top: 10px; display: none; }
+.progress div { height: 100%; width: 0; background: var(--brand); transition: width .2s; }
+.info { background: var(--soft); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--sub); margin-top: 10px; }
+.consent { background: #fff8e6; border: 1px solid #f0dca8; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 14px; }
+.empty { text-align: center; color: var(--sub); padding: 40px 0; }
+.target { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.target.off .target-body { display: none; }
+.target-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.target-head label { display: inline-flex; align-items: center; gap: 8px; min-width: 110px; font-weight: 600; }
+.target-head select { flex: 1; min-width: 160px; width: auto; }
+.preview { width: 100%; max-width: 220px; max-height: 390px; margin-top: 8px; border-radius: 8px; background: #000; display: none; }
+.log { display: grid; grid-template-columns: 96px 80px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+@media (max-width: 560px) { .log { grid-template-columns: 1fr; gap: 0; } .who { display: none; } }
+.center { max-width: 460px; margin: 0 auto; padding: 40px 0 56px; }
+.center h1 { font-size: 26px; margin: 0 0 8px; }
+.gbtn { margin: 20px 0 8px; min-height: 44px; }
+.points { padding-left: 20px; margin: 10px 0; }
+.points li { margin: 4px 0; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100% - 32px); z-index: 10; }
+#toast.on { opacity: 1; }
+#toast.err { background: #c62f3a; }
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 14px; }
+@media (max-width: 560px) { .kv { grid-template-columns: 1fr; gap: 0 12px; } .kv dt { margin-top: 8px; } }
+.kv dt { color: var(--sub); } .kv dd { margin: 0; word-break: break-all; }
 </style><script>
   (function () {
     var l; try { l = localStorage.getItem('lang'); } catch (e) {}
@@ -59,48 +124,949 @@
     };
   })();</script></head>
 <body>
-<div id="login" style="display:none">
-  <header class="top"><div class="wrap">
-    <a class="brand" href="/"><img src="/icon.png" alt="">Camys Studio</a>
-    <nav><a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms</span></a><a href="/privacy-policy/"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a>
-    <button class="lang" type="button" onclick="toggleLang()"><span lang="ja">English</span><span lang="en">日本語</span></button></nav>
-  </div></header>
-  <div class="login">
-    <h1><span lang="ja">ログイン</span><span lang="en">Sign in</span></h1>
-    <p><span lang="ja">担当者から受け取ったアクセスキーを入れてください。</span><span lang="en">Enter the access key you received from your Camys representative.</span></p>
-    <input id="key" type="password" autocomplete="off">
-    <button class="go" id="go"><span lang="ja">開く</span><span lang="en">Open</span></button>
-    <p style="font-size:13px;color:var(--sub);margin-top:24px"><a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms of Service</span></a> ・ <a href="/privacy-policy/"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a></p>
-  </div>
-</div>
-<script>
-  const GAS = "https://script.google.com/macros/s/AKfycbwTdJw0kUTAvf79o9Tm8HqDnaZppEAZ-cjP-eJUlPs-FS1otqr0rmn-6MVy_HLKn_J8/exec";
-  const K = 'camysStudioKey';
-  function open(key) {
-    const f = document.createElement('iframe');
-    f.src = GAS + '?k=' + encodeURIComponent(key);
-    f.allow = 'clipboard-write';
-    document.body.appendChild(f);
+<div id="app"></div>
+<div id="toast"></div>
+<noscript><p style="padding:24px">Camys Studio を使うには JavaScript を有効にしてください。 / Please enable JavaScript to use Camys Studio.</p></noscript>
+<script>window.CAMYS = {"gasUrl":"https://script.google.com/macros/s/AKfycbxnwKMoES3IaLOrYaS-QJwF-0dg9t2raKYyXEuwnQLV96aNIJrJS9cK0AoIlmnGweoR/exec","operator":"株式会社Camys","contact":"popokaira1220@gmail.com","site":"https://camys-studio.github.io"};</script>
+
+<script>// Camys Studio 公開版の画面（https://camys-studio.github.io/app/）。site/build.js が app/index.html に埋め込む。
+// 裏方は公開版のGAS（public/gas）。呼び出しは text/plain のPOSTで、事前確認の通信（CORSのpreflight）を起こさない。
+// TikTokの投稿画面の決まり（creator_info を毎回取り直す・ニックネーム表示・公開範囲は既定なし・機能は既定オフ・
+// 商用コンテンツの開示・同意文・プレビュー・反映に数分）は TikTok の Content Sharing Guidelines のとおり。
+(function () {
+  'use strict';
+  const C = window.CAMYS || {};
+  const $ = id => document.getElementById(id);
+  const root = $('app');
+  const SKEY = 'camysStudioSession';
+  const S = {
+    session: '', cfg: null, data: null, tab: 'posts', filter: 'open', checked: {}, idToken: '',
+    file: null, fileSec: 0, cover: 'none', coverBlob: null, tt: null, admin: null, uploading: false,
+  };
+  const PF_ORDER = ['tiktok', 'instagram', 'youtube', 'threads'];
+  const PF_LABEL = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube', threads: 'Threads' };
+
+  // ----- 言葉 -----
+  const L = () => (document.documentElement.getAttribute('data-l') === 'en' ? 'en' : 'ja');
+  const T = (ja, en) => (L() === 'en' ? en : ja);
+  const STATUS = () => ({
+    waiting: T('待機中', 'Waiting'), sending: T('送信中', 'Sending'), processing: T('処理中', 'Processing'),
+    scheduled: T('YouTubeで予約済み', 'Scheduled on YouTube'), done: T('完了', 'Done'), error: T('エラー', 'Error'),
+  });
+  const TT_PRIVACY = () => ({
+    PUBLIC_TO_EVERYONE: T('公開（全員）', 'Everyone'), FOLLOWER_OF_CREATOR: T('フォロワー', 'Followers'),
+    MUTUAL_FOLLOW_FRIENDS: T('友達（相互フォロー）', 'Friends'), SELF_ONLY: T('自分のみ', 'Only me'),
+  });
+
+  // ----- 小物 -----
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { /* 保存できなくても動く */ } },
+  };
+  function toast(msg, isErr) {
+    const t = $('toast');
+    t.textContent = msg; t.className = 'on' + (isErr ? ' err' : '');
+    clearTimeout(t._h); t._h = setTimeout(() => (t.className = ''), isErr ? 7000 : 2800);
   }
-  let key = '';
-  const m = location.hash.match(/k=([^&]+)/);
-  if (m) {
-    key = decodeURIComponent(m[1]);
-    try { localStorage.setItem(K, key); } catch (e) {}
-    history.replaceState(null, '', location.pathname);
-  } else {
-    try { key = localStorage.getItem(K) || ''; } catch (e) {}
+  const errMsg = e => String((e && e.message) || e).replace(/^Error:\s*/, '');
+  function fmt(ms, withYear) {
+    if (!ms) return '';
+    const d = new Date(ms), z = n => String(n).padStart(2, '0');
+    return `${withYear ? d.getFullYear() + '/' : ''}${d.getMonth() + 1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}`;
   }
-  if (key) open(key);
-  else {
-    document.getElementById('login').style.display = '';
-    document.getElementById('go').onclick = () => {
-      const v = document.getElementById('key').value.trim();
-      if (!v) return;
-      try { localStorage.setItem(K, v); } catch (e) {}
-      document.getElementById('login').style.display = 'none';
-      open(v);
+  const linkify = s => esc(s).replace(/(https:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  async function busy(btn, fn) {
+    if (btn) btn.disabled = true;
+    try { return await fn(); } catch (e) { toast(errMsg(e), true); } finally { if (btn) btn.disabled = false; }
+  }
+
+  async function api(method, arg) {
+    let res;
+    try {
+      res = await fetch(C.gasUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ method, session: S.session, arg: arg || {} }) });
+    } catch (e) {
+      throw new Error(T('通信できませんでした。電波の状態を確かめて、もう一度お試しください', 'Could not reach the server. Please check your connection and try again.'));
+    }
+    let j;
+    try { j = await res.json(); } catch (e) { throw new Error(T('サーバーの返事が読めませんでした。時間をおいてお試しください', 'Unexpected response from the server. Please try again later.')); }
+    if (!j.ok) {
+      const err = new Error(j.error.message);
+      err.code = j.error.code;
+      if (err.code === 'session_expired' && method !== 'login') { setSession(''); setTimeout(() => renderLogin(T('ログインの期限が切れました。もう一度ログインしてください。', 'Your session has expired. Please sign in again.')), 0); }
+      if (err.code === 'consent_required') setTimeout(() => renderConsent({ isNew: false }), 0);
+      throw err;
+    }
+    return j.data;
+  }
+  function setSession(s) { S.session = s; store.set(SKEY, s); }
+
+  // ----- 共通の枠 -----
+  function shell(inner, withTabs) {
+    const u = S.data && S.data.user;
+    return `
+      <header class="top"><div class="wrap">
+        <a class="brand" href="/"><img src="/icon.png" alt="">Camys Studio</a>
+        <nav>
+          ${u ? `<span class="who" title="${esc(u.email)}">${esc(u.email)}</span>` : `<a href="/">${T('サービス紹介', 'About')}</a>`}
+          <button class="lang" type="button" data-act="lang">${T('English', '日本語')}</button>
+          ${u ? `<button class="linkbtn" data-act="logout">${T('ログアウト', 'Sign out')}</button>` : ''}
+        </nav>
+      </div></header>
+      ${withTabs ? `<div class="wrap"><div class="app-tabs" id="tabs">${tabsHtml()}</div></div>` : ''}
+      <main class="wrap app">${inner}</main>
+      <footer class="bottom"><div class="wrap">
+        <span>© 2026 Camys Studio — ${T('運営：', 'Operated by ')}${esc(C.operator || '')}</span>
+        <a href="/terms-of-service/">${T('利用規約', 'Terms of Service')}</a>
+        <a href="/privacy-policy/">${T('プライバシーポリシー', 'Privacy Policy')}</a>
+        <a href="/#contact">${T('お問い合わせ', 'Contact')}</a>
+      </div></footer>`;
+  }
+  function tabsHtml() {
+    const tabs = [['posts', T('予約一覧', 'Schedule')], ['new', T('新しく予約', 'New post')], ['accounts', T('SNSの接続', 'Connections')], ['me', T('アカウント', 'Account')]];
+    if (S.data && S.data.user.isAdmin) tabs.push(['admin', T('運営', 'Admin')]);
+    return tabs.map(([id, label]) => `<button data-tab="${id}" class="${S.tab === id ? 'on' : ''}">${label}</button>`).join('');
+  }
+
+  // ----- ログイン・同意 -----
+  function renderLoading() {
+    root.innerHTML = shell(`<div class="center"><p class="muted">${T('読み込み中…', 'Loading…')}</p></div>`);
+  }
+
+  async function renderLogin(msg) {
+    S.data = null;
+    root.innerHTML = shell(`
+      <div class="center">
+        <h1>${T('Camys Studio にログイン', 'Sign in to Camys Studio')}</h1>
+        <p>${T('Googleアカウントで、無料ではじめられます。はじめての方も、下のボタンからそのまま登録できます。', 'Get started for free with your Google account. New users can sign up with the same button.')}</p>
+        ${msg ? `<div class="info">${esc(msg)}</div>` : ''}
+        <div class="gbtn" id="gbtn"></div>
+        <ul class="points muted">
+          <li>${T('Googleから受け取るのは、名前・メールアドレス・GoogleのIDだけです。', 'We only receive your name, email address and Google ID.')}</li>
+          <li>${T('投稿するのは、あなたがつないだ、あなた自身のSNSアカウントだけです。', 'You post only to social media accounts that you connect yourself.')}</li>
+          <li>${T('1日', 'Free, up to ')}${(S.cfg && S.cfg.limits.perDay) || 5}${T('本まで無料。いつでも退会してデータを削除できます。', ' posts per day. Delete your account and data at any time.')}</li>
+        </ul>
+        <p class="small muted">${T('ログインすると', 'By continuing you agree to our ')}<a href="/terms-of-service/">${T('利用規約', 'Terms of Service')}</a>${T('と', ' and ')}<a href="/privacy-policy/">${T('プライバシーポリシー', 'Privacy Policy')}</a>${T('の確認画面に進みます。', '. You will review them on the next screen.')}</p>
+      </div>`);
+    const el = $('gbtn');
+    if (C.fakeToken) {
+      el.innerHTML = `<button class="btn" data-act="fakeLogin">${T('（確認用）Googleでログイン', '(Preview) Sign in with Google')}</button>`;
+      return;
+    }
+    if (!S.cfg || !S.cfg.googleClientId) {
+      el.innerHTML = `<div class="info">${T('ただいまログインを受け付けていません。時間をおいてお試しください。', 'Sign-in is temporarily unavailable. Please try again later.')}</div>`;
+      return;
+    }
+    try {
+      await loadGis();
+      window.google.accounts.id.initialize({ client_id: S.cfg.googleClientId, callback: r => onCredential(r.credential), auto_select: false, cancel_on_tap_outside: true, use_fedcm_for_prompt: true });
+      window.google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', locale: L(), width: 300 });
+    } catch (e) {
+      el.innerHTML = `<div class="note err">${esc(errMsg(e))}</div>`;
+    }
+  }
+  function loadGis() {
+    return new Promise((resolve, reject) => {
+      if (window.google && window.google.accounts && window.google.accounts.id) return resolve();
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(T('Googleのログインボタンを読み込めませんでした。', 'Could not load Google Sign-In.')));
+      document.head.appendChild(s);
+    });
+  }
+  async function onCredential(idToken) {
+    S.idToken = idToken;
+    try {
+      const r = await api('login', { idToken });
+      if (!r.session) return renderConsent({ isNew: true, email: r.email });
+      setSession(r.session);
+      boot();
+    } catch (e) {
+      renderLogin(errMsg(e));
+    }
+  }
+
+  function renderConsent(info) {
+    root.innerHTML = shell(`
+      <div class="center">
+        <h1>${info.isNew ? T('はじめる前に', 'Before you start') : T('利用規約を改定しました', 'We updated our terms')}</h1>
+        ${info.email ? `<p class="muted">${esc(info.email)}</p>` : ''}
+        <p>${T('Camys Studio の利用規約とプライバシーポリシーをご確認ください。要点は次のとおりです。', 'Please review the Camys Studio Terms of Service and Privacy Policy. In short:')}</p>
+        <ul class="points">
+          <li>${T('無料でご利用いただけます（1日', 'The service is free (up to ')}${(S.cfg && S.cfg.limits.perDay) || 5}${T('本まで、動画は', ' posts per day, videos up to ')}${(S.cfg && S.cfg.limits.maxVideoMb) || 500}${T('MBまで）。', ' MB).')}</li>
+          <li>${T('つなげるのは、あなたが所有・管理しているSNSアカウントだけです。投稿の内容・公開範囲・日時はあなたが決めます。', 'Connect only accounts you own or manage. You decide the content, privacy level and time of every post.')}</li>
+          <li>${T('動画は投稿が終わってから3日以内に削除します。広告には使いません。', 'Videos are deleted within 3 days after posting. We never use your data for advertising.')}</li>
+          <li>${T('「アカウント」画面からいつでも退会でき、データはすべて削除されます。', 'You can delete your account and all your data at any time from the Account screen.')}</li>
+        </ul>
+        <p><a href="/terms-of-service/" target="_blank" rel="noopener">${T('利用規約を読む', 'Read the Terms of Service')}</a>　<a href="/privacy-policy/" target="_blank" rel="noopener">${T('プライバシーポリシーを読む', 'Read the Privacy Policy')}</a></p>
+        <div class="checks"><label><input type="checkbox" id="agreeBox"> ${T('利用規約とプライバシーポリシーに同意します', 'I agree to the Terms of Service and Privacy Policy')}</label></div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn" id="agreeBtn" disabled data-act="agree" data-new="${info.isNew ? 1 : 0}">${info.isNew ? T('同意してはじめる', 'Agree and get started') : T('同意して続ける', 'Agree and continue')}</button>
+          <button class="linkbtn" data-act="logout">${T('やめる', 'Cancel')}</button>
+        </div>
+      </div>`);
+    $('agreeBox').onchange = () => { $('agreeBtn').disabled = !$('agreeBox').checked; };
+  }
+
+  // ----- 起動 -----
+  async function boot() {
+    renderLoading();
+    try {
+      if (!S.cfg) S.cfg = await api('config');
+    } catch (e) {
+      root.innerHTML = shell(`<div class="center"><h1>Camys Studio</h1><div class="note err">${esc(errMsg(e))}</div><p><button class="btn" data-act="reload">${T('もう一度読み込む', 'Reload')}</button></p></div>`);
+      return;
+    }
+    if (!S.session) return renderLogin();
+    try {
+      S.data = await api('state');
+    } catch (e) {
+      if (e.code === 'session_expired' || e.code === 'consent_required') return;
+      root.innerHTML = shell(`<div class="center"><div class="note err">${esc(errMsg(e))}</div><p><button class="btn" data-act="reload">${T('もう一度読み込む', 'Reload')}</button></p></div>`);
+      return;
+    }
+    if (S.data.user.needsConsent) return renderConsent({ isNew: false, email: S.data.user.email });
+    const h = (location.hash || '').replace('#', '');
+    if (['posts', 'new', 'accounts', 'me', 'admin'].includes(h)) S.tab = h;
+    if (S.tab === 'admin' && !S.data.user.isAdmin) S.tab = 'posts';
+    if (S.tab === 'posts' && !S.data.accounts.length && !S.data.posts.length) S.tab = 'accounts';
+    renderMain();
+  }
+
+  function renderMain() {
+    root.innerHTML = shell('<div id="view"></div>', true);
+    renderTab();
+  }
+  function setTab(t) {
+    S.tab = t;
+    try { history.replaceState(null, '', `#${t}`); } catch (e) { /* 表示には関係しない */ }
+    document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+    renderTab();
+    // 一覧・接続・記録は、開くたびに最新を取り直す（定期実行で状態が進んでいるため）
+    if (['posts', 'accounts', 'me'].includes(t)) refresh().catch(() => { /* 表示中の内容のまま */ });
+  }
+  function renderTab() {
+    const v = $('view');
+    if (!v) return;
+    if (S.tab === 'posts') v.innerHTML = postsHtml();
+    else if (S.tab === 'new') { v.innerHTML = newHtml(); initNew(); }
+    else if (S.tab === 'accounts') v.innerHTML = accountsHtml();
+    else if (S.tab === 'me') v.innerHTML = meHtml();
+    else if (S.tab === 'admin') { v.innerHTML = `<p class="muted">${T('読み込み中…', 'Loading…')}</p>`; loadAdmin(); }
+  }
+  async function refresh() {
+    const tab = S.tab;
+    S.data = await api('state');
+    if (S.tab === tab && tab !== 'new' && tab !== 'admin') renderTab();
+  }
+
+  // ----- 予約一覧 -----
+  function postsHtml() {
+    const d = S.data;
+    const open = ['waiting', 'sending', 'processing', 'scheduled', 'error'];
+    const list = d.posts.filter(p => S.filter === 'all' || (S.filter === 'open' ? open.includes(p.status) : !open.includes(p.status)));
+    if (S.filter !== 'open') list.reverse();
+    const st = STATUS();
+    const chips = [['open', T('これから', 'Upcoming')], ['sent', T('送信済み', 'Sent')], ['all', T('すべて', 'All')]]
+      .map(([f, l]) => `<button data-filter="${f}" class="${S.filter === f ? 'on' : ''}">${l}</button>`).join('');
+    const cards = list.map(p => `
+      <div class="panel">
+        <div class="row">
+          <span class="pf">${PF_LABEL[p.platform]}</span>
+          <span class="badge b-${p.status}">${st[p.status] || p.status}</span>
+          <span class="muted">${p.scheduledAt ? fmt(p.scheduledAt, true) : T('すぐ', 'Now')}・${esc(p.accountName || '')}</span>
+        </div>
+        <div class="ttl" style="margin-top:6px">${esc(p.platform === 'youtube' && p.ytTitle ? p.ytTitle : p.fileName)}</div>
+        ${p.platform === 'tiktok' && p.ttPrivacy ? `<div class="muted small">${T('公開範囲', 'Privacy')}：${esc(TT_PRIVACY()[p.ttPrivacy] || p.ttPrivacy)}</div>` : ''}
+        ${p.caption ? `<div class="cap">${esc(p.caption)}</div>` : ''}
+        ${p.memo ? `<div class="note ${p.status === 'error' ? 'err' : 'muted'}">${linkify(p.memo)}</div>` : p.waitReason ? `<div class="note muted">${esc(p.waitReason)}</div>` : ''}
+        <div class="row" style="margin-top:10px;gap:6px">
+          ${p.status === 'error' ? `<button class="btn sm ghost" data-act="retry" data-id="${esc(p.id)}">${T('やり直す', 'Retry')}</button>` : ''}
+          ${p.status !== 'sending' ? `<button class="btn sm danger" data-act="delPost" data-id="${esc(p.id)}">${T('削除', 'Delete')}</button>` : ''}
+        </div>
+      </div>`).join('');
+    const lim = d.limits;
+    return `
+      <div class="row" style="margin-bottom:12px"><div class="chips grow" style="margin:0">${chips}</div>
+        <button class="btn sm" data-act="goNew">＋ ${T('新しく予約', 'New post')}</button></div>
+      <div class="muted small" style="margin-bottom:10px">${T(`今日の予約 ${lim.today} / ${lim.perDay} 本（投稿先ごとに1本）`, `Today: ${lim.today} / ${lim.perDay} posts (each destination counts as one)`)}</div>
+      ${cards || `<div class="empty">${S.filter === 'open' ? T('これから送る予約はありません。「新しく予約」から追加できます。', 'No upcoming posts. Create one from "New post".') : T('まだありません。', 'Nothing yet.')}</div>`}`;
+  }
+
+  // ----- SNSの接続 -----
+  function accountsHtml() {
+    const d = S.data;
+    const cards = PF_ORDER.map(id => {
+      const pf = d.platforms.find(p => p.id === id);
+      if (!pf || pf.state === 'off') return '';
+      if (pf.state === 'soon') {
+        return `<div class="panel"><div class="row"><h3 class="grow">${PF_LABEL[id]}</h3><span class="badge b-soon">${T('近日対応', 'Coming soon')}</span></div>
+          <div class="muted">${T(`${PF_LABEL[id]}への予約投稿は、近日対応予定です。`, `Scheduling to ${PF_LABEL[id]} is coming soon.`)}</div></div>`;
+      }
+      const accs = d.accounts.filter(a => a.platform === id);
+      const rows = accs.map(a => `
+        <div class="panel" style="margin:10px 0 0">
+          <div class="row">
+            <span class="ttl grow">${esc(a.displayName || a.aid)}</span>
+            <span class="badge ${a.connected ? 'b-done' : 'b-error'}">${a.connected ? T('接続済み', 'Connected') : T('要再接続', 'Reconnect needed')}</span>
+          </div>
+          <div class="muted small">${a.connectedAt ? T('接続 ', 'Connected ') + fmt(a.connectedAt, true) : ''}${a.expiresAt ? T('・次につなぎ直す目安 ', ' · Reconnect by ') + fmt(a.expiresAt, true) : ''}</div>
+          <div class="row" style="margin-top:8px;gap:6px">
+            <button class="btn sm ghost" data-act="check" data-pf="${id}" data-aid="${esc(a.aid)}">${T('接続を確かめる', 'Check connection')}</button>
+            <button class="btn sm ghost" data-act="connect" data-pf="${id}" data-re="1">${T('つなぎ直す', 'Reconnect')}</button>
+            <button class="btn sm danger" data-act="disconnect" data-pf="${id}" data-aid="${esc(a.aid)}" data-name="${esc(a.displayName)}">${T('接続を外す', 'Disconnect')}</button>
+          </div>
+        </div>`).join('');
+      return `<div class="panel">
+        <div class="row"><h3 class="grow">${PF_LABEL[id]}</h3>${accs.length ? `<span class="badge b-on">${accs.length}${T('件', '')}</span>` : ''}</div>
+        <div class="muted">${id === 'tiktok'
+          ? T('TikTokの公式の画面で、Camys Studio に「プロフィールの基本情報の読み取り」と「動画の投稿」を許可します。パスワードを預ける必要はありません。', 'On TikTok\'s official screen, allow Camys Studio to read your basic profile info and post videos. You never share your password with us.')
+          : T('公式の画面で投稿を許可します。パスワードを預ける必要はありません。', 'Authorize posting on the official screen. You never share your password with us.')}</div>
+        ${rows}
+        <div style="margin-top:12px"><button class="btn" data-act="connect" data-pf="${id}">＋ ${T(`${PF_LABEL[id]}をつなぐ`, `Connect ${PF_LABEL[id]}`)}</button></div>
+      </div>`;
+    }).join('');
+    return `<p class="muted" style="margin-top:0">${T('投稿するSNSアカウントをつなぎます。つなげるのは、あなたが所有・管理しているアカウントだけです。', 'Connect the accounts you want to post to. Only connect accounts you own or manage.')}</p>${cards}`;
+  }
+
+  // ----- アカウント -----
+  function meHtml() {
+    const d = S.data, u = d.user;
+    const logs = d.logs.length
+      ? d.logs.map(l => `<div class="log"><span class="muted">${fmt(l.at)}</span><span>${esc(l.platform || '')}</span><span>${esc(l.text)}</span></div>`).join('')
+      : `<div class="muted">${T('まだありません。', 'Nothing yet.')}</div>`;
+    return `
+      <div class="panel">
+        <h3>${T('ログイン中のアカウント', 'Signed in as')}</h3>
+        <dl class="kv">
+          <dt>${T('名前', 'Name')}</dt><dd>${esc(u.name || '')}</dd>
+          <dt>${T('メール', 'Email')}</dt><dd>${esc(u.email)}</dd>
+          <dt>${T('登録日', 'Joined')}</dt><dd>${fmt(u.createdAt, true)}</dd>
+          <dt>${T('料金', 'Plan')}</dt><dd>${T(`無料（1日${d.limits.perDay}本まで・動画は${d.limits.maxVideoMb}MBまで）`, `Free (up to ${d.limits.perDay} posts per day, videos up to ${d.limits.maxVideoMb} MB)`)}</dd>
+        </dl>
+        <div class="row" style="margin-top:12px;gap:8px">
+          <button class="btn sm ghost" data-act="logout">${T('この端末からログアウト', 'Sign out on this device')}</button>
+          <button class="btn sm ghost" data-act="signOutAll">${T('すべての端末からログアウト', 'Sign out everywhere')}</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>${T('最近の記録', 'Recent activity')}</h3>
+        ${logs}
+      </div>
+      <div class="panel">
+        <h3>${T('退会', 'Delete account')}</h3>
+        <p class="muted">${T('退会すると、つないだSNSの接続（TikTok側の許可も取り消します）・予約・動画・記録・登録情報をすべて削除します。元には戻せません。', 'Deleting your account removes all connections (we also revoke TikTok\'s authorization), schedules, videos, records and your registration. This cannot be undone.')}</p>
+        <button class="btn sm danger" data-act="deleteMe">${T('退会してデータを削除', 'Delete account and data')}</button>
+      </div>
+      <p class="muted small">${T('ご不明な点は', 'Questions? Contact us at ')}<a href="mailto:${esc(C.contact)}">${esc(C.contact)}</a>${T(' までお問い合わせください。', '.')}</p>`;
+  }
+
+  // ----- 新しく予約 -----
+  function newHtml() {
+    const d = S.data;
+    const on = PF_ORDER.filter(id => (d.platforms.find(p => p.id === id) || {}).state === 'on');
+    const connected = on.filter(id => d.accounts.some(a => a.platform === id && a.connected));
+    if (!connected.length) {
+      return `<div class="empty">${T('まず投稿するSNSアカウントをつないでください。', 'First, connect the account you want to post to.')}<br><br><button class="btn" data-act="goAccounts">${T('SNSの接続へ', 'Go to Connections')}</button></div>`;
+    }
+    const lim = d.limits;
+    return `
+      <div class="panel">
+        <label class="f">${T('動画', 'Video')} <span class="muted">${T(`MP4・MOV・WebM（${lim.maxVideoMb}MBまで）`, `MP4, MOV or WebM (up to ${lim.maxVideoMb} MB)`)}</span></label>
+        <div class="drop" id="drop">${T('ここに動画をドラッグ、またはクリックして選ぶ', 'Drag a video here, or click to choose')}</div>
+        <input type="file" id="fFile" accept="video/mp4,video/quicktime,video/webm" hidden>
+        <div class="progress" id="prog"><div></div></div>
+        <div class="muted small" id="progText" style="display:none;margin-top:6px"></div>
+        <video id="fPreview" class="preview" controls muted playsinline preload="metadata"></video>
+
+        <label class="f">${T('キャプション', 'Caption')} <span class="muted" id="capCount">0 / 2200</span></label>
+        <textarea id="fBody" placeholder="${T('動画の説明（TikTokのタイトルになります）', 'Describe your video (used as the TikTok title)')}"></textarea>
+        <label class="f">${T('ハッシュタグ', 'Hashtags')} <span class="muted">${T('スペース区切り。# は無くてもOK', 'Separate with spaces. # is optional')}</span></label>
+        <input type="text" id="fTags" placeholder="${T('新メニュー カフェ', 'newmenu cafe')}">
+
+        <label class="f">${T('投稿日時', 'Date and time')} <span class="muted">${T('30分きざみ', '30-minute steps')}</span></label>
+        <div class="row"><select id="fDate" style="flex:2;min-width:160px;width:auto"></select><select id="fTime" style="flex:1;min-width:110px;width:auto"></select></div>
+        <div class="muted small" id="whenNote" style="margin-top:4px"></div>
+
+        <label class="f">${T('サムネイル', 'Cover')}</label>
+        <div class="seg" id="coverSeg"><button data-cover="none" class="on">${T('指定しない', 'Default')}</button><button data-cover="frame">${T('動画から選ぶ', 'Pick a frame')}</button>${on.includes('instagram') ? `<button data-cover="image">${T('画像を使う', 'Use an image')}</button>` : ''}</div>
+        <div id="coverFrame" style="display:none;margin-top:10px">
+          <video id="coverVideo" class="preview" muted playsinline preload="metadata"></video>
+          <div class="row" style="margin-top:8px"><input type="range" id="coverRange" min="0" max="0" step="0.1" value="0" style="flex:1"><span class="muted" id="coverSecLabel" style="min-width:56px">0.0${T('秒', 's')}</span></div>
+        </div>
+        <div id="coverImage" style="display:none;margin-top:10px">
+          <div class="drop" id="coverDrop">${T('画像をドラッグ、またはクリックして選ぶ（Instagramだけで使われます）', 'Drag an image here, or click to choose (used for Instagram only)')}</div>
+          <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp" hidden>
+          <img id="coverPreview" alt="" style="display:none;max-width:160px;max-height:285px;margin-top:8px;border-radius:8px">
+        </div>
+
+        <label class="f">${T('投稿先', 'Post to')}</label>
+        <div id="targets">${targetsHtml(on)}</div>
+
+        <div class="consent" id="ttConsent" style="display:none"></div>
+        <div class="row" style="margin-top:16px;justify-content:space-between">
+          <span class="muted small" id="leftNote"></span>
+          <button class="btn" id="submit" data-act="submit">${T('予約する', 'Schedule post')}</button>
+        </div>
+      </div>`;
+  }
+
+  function targetsHtml(on) {
+    const d = S.data;
+    return PF_ORDER.map(id => {
+      const pf = d.platforms.find(p => p.id === id);
+      if (!pf || pf.state === 'off') return '';
+      if (pf.state === 'soon') return `<div class="target off"><div class="target-head"><label><input type="checkbox" disabled> ${PF_LABEL[id]}</label><span class="muted">${T('近日対応', 'Coming soon')}</span></div></div>`;
+      const accs = d.accounts.filter(a => a.platform === id && a.connected);
+      const checked = !!S.checked[id] && accs.length > 0;
+      let extra = '';
+      if (id === 'tiktok') extra = '<div id="ttBox"></div>';
+      if (id === 'youtube') {
+        extra = `<label class="f">${T('タイトル', 'Title')} <span class="muted">${T('100文字まで', 'Up to 100 characters')}</span></label>
+          <input type="text" data-keep="ytTitle" maxlength="100" placeholder="${T('空ならキャプションの1行目', 'Defaults to the first line of the caption')}">
+          <label class="f">${T('公開設定', 'Visibility')}</label>
+          <select data-keep="ytPrivacy"><option value="public">${T('公開', 'Public')}</option><option value="unlisted">${T('限定公開', 'Unlisted')}</option><option value="private">${T('非公開', 'Private')}</option></select>
+          <div class="checks"><label><input type="checkbox" data-keep="ytKids"> ${T('子ども向けの動画として登録する', 'Made for kids')}</label></div>`;
+      }
+      const note = {
+        tiktok: T('予定時刻にTikTokへ直接投稿します。投稿後、TikTokに反映されるまで数分かかることがあります。', 'Posts directly to TikTok at the scheduled time. It may take a few minutes to appear on TikTok.'),
+        instagram: T('リールとして公開します。予定の30分前に取り込みを始め、時刻を過ぎた最初の処理（10分以内）で公開します。', 'Published as a Reel. Import starts 30 minutes before, and it goes live within 10 minutes after the scheduled time.'),
+        youtube: T('「公開」で日時を入れると、YouTubeの予約公開を使います。', 'Public videos with a date use YouTube\'s scheduled publishing.'),
+        threads: T('動画の投稿として公開します。本文は500文字までです。', 'Published as a video post. Text up to 500 characters.'),
+      }[id];
+      return `<div class="target ${checked ? '' : 'off'}" data-pf="${id}">
+        <div class="target-head">
+          <label><input type="checkbox" data-check="${id}" ${checked ? 'checked' : ''} ${accs.length ? '' : 'disabled'}> ${PF_LABEL[id]}</label>
+          ${accs.length ? `<select data-keep="acc_${id}">${accs.map(a => `<option value="${esc(a.aid)}">${esc(a.displayName || a.aid)}</option>`).join('')}</select>`
+            : `<span class="muted">${T('まだつないでいません', 'Not connected yet')}（<button class="linkbtn" data-act="goAccounts">${T('つなぐ', 'Connect')}</button>）</span>`}
+        </div>
+        <div class="target-body">${extra}<div class="info">${note}</div></div>
+      </div>`;
+    }).join('');
+  }
+
+  function readKeep(box) {
+    const keep = {};
+    if (!box) return keep;
+    box.querySelectorAll('[data-keep]').forEach(el => {
+      const k = el.dataset.keep;
+      if (el.type === 'radio') { if (el.checked) keep[k] = el.value; else if (!(k in keep)) keep[k] = ''; }
+      else keep[k] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    return keep;
+  }
+  function writeKeep(box, keep) {
+    box.querySelectorAll('[data-keep]').forEach(el => {
+      const k = el.dataset.keep;
+      if (!(k in keep)) return;
+      if (el.type === 'checkbox') el.checked = keep[k] && !el.disabled;
+      else if (el.type === 'radio') el.checked = el.value === keep[k] && !el.disabled;
+      else el.value = keep[k];
+    });
+  }
+  const keepVal = k => { const v = readKeep($('targets'))[k]; return v == null ? '' : v; };
+
+  function initNew() {
+    if (!$('fDate')) return;
+    S.file = null; S.fileSec = 0; S.cover = 'none'; S.coverBlob = null;
+    fillDates(); fillTimes(); updateCount();
+    $('drop').onclick = () => $('fFile').click();
+    $('drop').ondragover = e => e.preventDefault();
+    $('drop').ondrop = e => { e.preventDefault(); if (e.dataTransfer.files[0]) pickFile(e.dataTransfer.files[0]); };
+    $('fFile').onchange = () => $('fFile').files[0] && pickFile($('fFile').files[0]);
+    $('fPreview').onloadedmetadata = () => { S.fileSec = $('fPreview').duration || 0; renderTtBox(); };
+    $('fBody').oninput = updateCount; $('fTags').oninput = updateCount;
+    $('fDate').onchange = () => { fillTimes(); updateCount(); };
+    $('fTime').onchange = showWhen;
+    $('coverSeg').onclick = e => { const m = e.target.dataset.cover; if (m) setCoverMode(m); };
+    $('coverVideo').onloadedmetadata = () => { $('coverRange').max = Math.max(0, $('coverVideo').duration - 0.1).toFixed(1); };
+    $('coverRange').oninput = () => { const t = Number($('coverRange').value); $('coverVideo').currentTime = t; $('coverSecLabel').textContent = `${t.toFixed(1)}${T('秒', 's')}`; };
+    $('coverDrop').onclick = () => $('coverFile').click();
+    $('coverDrop').ondragover = e => e.preventDefault();
+    $('coverDrop').ondrop = e => { e.preventDefault(); if (e.dataTransfer.files[0]) pickCover(e.dataTransfer.files[0]); };
+    $('coverFile').onchange = () => $('coverFile').files[0] && pickCover($('coverFile').files[0]);
+    $('targets').onchange = e => {
+      const dd = e.target.dataset || {};
+      if (dd.check) {
+        S.checked[dd.check] = e.target.checked;
+        e.target.closest('.target').classList.toggle('off', !e.target.checked);
+        updateCount();
+      }
+      if (dd.check === 'tiktok' || dd.keep === 'acc_tiktok') loadTtCreator();
+      else if (dd.keep && dd.keep.startsWith('tt')) ttSync();
     };
+    // TikTokが1つだけつながっていれば、最初から選んでおく（公開範囲などは選ばない）
+    const ttAccs = S.data.accounts.filter(a => a.platform === 'tiktok' && a.connected);
+    const ttCheck = $('targets').querySelector('[data-check="tiktok"]');
+    if (ttCheck && ttAccs.length && S.checked.tiktok == null) { ttCheck.checked = true; S.checked.tiktok = true; ttCheck.closest('.target').classList.remove('off'); }
+    loadTtCreator();
   }
+
+  function pickFile(f) {
+    const maxMb = S.data.limits.maxVideoMb;
+    if (f.size > maxMb * 1048576) return toast(T(`動画は${maxMb}MBまでです`, `Videos must be ${maxMb} MB or smaller`), true);
+    S.file = f;
+    $('drop').classList.add('has');
+    $('drop').textContent = `${f.name}（${(f.size / 1048576).toFixed(1)}MB）`;
+    const v = $('fPreview');
+    if (v.src) URL.revokeObjectURL(v.src);
+    S.fileSec = 0;
+    v.src = URL.createObjectURL(f); v.style.display = 'block';
+    if (S.cover === 'frame') loadCoverVideo();
+  }
+  function captionLen() {
+    const tags = $('fTags').value.split(/[\s,、，]+/).filter(Boolean).map(t => (t.startsWith('#') ? t : '#' + t)).join(' ');
+    return [$('fBody').value.trim(), tags].filter(Boolean).join('\n\n').length;
+  }
+  function selectedTargets() {
+    return PF_ORDER.filter(id => { const c = $('targets').querySelector(`[data-check="${id}"]`); return c && c.checked; });
+  }
+  function updateCount() {
+    if (!$('capCount')) return;
+    const n = captionLen();
+    const th = selectedTargets().includes('threads');
+    $('capCount').textContent = `${n} / 2200${th ? T('（Threadsは500まで）', ' (500 for Threads)') : ''}`;
+    $('capCount').style.color = n > 2200 || (th && n > 500) ? '#c62f3a' : '';
+    const lim = S.data.limits;
+    const day = $('fDate').value;
+    const k = day === 'now' ? dayKey(new Date()) : day;
+    const used = S.data.posts.filter(p => dayKey(new Date(p.scheduledAt || p.createdAt)) === k).length;
+    $('leftNote').textContent = T(`この日はあと${Math.max(0, lim.perDay - used)}本予約できます（1日${lim.perDay}本まで）`, `${Math.max(0, lim.perDay - used)} of ${lim.perDay} posts left for this day`);
+  }
+
+  // 日付は「すぐ送る」と今日から60日分、時刻は30分きざみ
+  const pad2 = n => String(n).padStart(2, '0');
+  const dayKey = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  function fillDates() {
+    const sel = $('fDate');
+    const week = L() === 'en' ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['日', '月', '火', '水', '木', '金', '土'];
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let html = `<option value="now">${T('すぐ送る', 'Post now')}</option>`;
+    for (let i = 0; i < 60; i++) {
+      const d = new Date(today); d.setDate(today.getDate() + i);
+      const tag = i === 0 ? T('今日', 'Today') : i === 1 ? T('明日', 'Tomorrow') : '';
+      html += `<option value="${dayKey(d)}">${d.getMonth() + 1}/${d.getDate()}（${week[d.getDay()]}）${tag}</option>`;
+    }
+    sel.innerHTML = html;
+  }
+  function fillTimes() {
+    const sel = $('fTime'), cur = sel.value, day = $('fDate').value;
+    if (day === 'now') {
+      sel.innerHTML = '<option value="">—</option>'; sel.disabled = true;
+      $('whenNote').textContent = T('予約したらすぐ送ります（10分以内）', 'Sent right after you schedule it (within 10 minutes)');
+      return;
+    }
+    sel.disabled = false;
+    const isToday = day === dayKey(new Date());
+    let html = '';
+    for (let m = 0; m < 24 * 60; m += 30) {
+      const t = `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
+      if (isToday && new Date(`${day}T${t}:00`).getTime() <= Date.now()) continue;
+      html += `<option value="${t}">${t}</option>`;
+    }
+    sel.innerHTML = html || `<option value="">${T('今日はもう選べる時刻がありません', 'No times left today')}</option>`;
+    if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    else if ([...sel.options].some(o => o.value === '19:00')) sel.value = '19:00';
+    showWhen();
+  }
+  function showWhen() {
+    const day = $('fDate').value, t = $('fTime').value;
+    if (day === 'now' || !t) return;
+    const opt = $('fDate').selectedOptions[0];
+    $('whenNote').textContent = T(`${opt ? opt.textContent : day} ${t} に送ります`, `Will be posted on ${opt ? opt.textContent : day} at ${t}`);
+  }
+  function whenMs() {
+    const day = $('fDate').value, t = $('fTime').value;
+    if (day === 'now') return 0;
+    if (!t) throw new Error(T('時刻を選んでください', 'Please choose a time'));
+    return new Date(`${day}T${t}:00`).getTime();
+  }
+
+  // サムネイル
+  function setCoverMode(m) {
+    S.cover = m;
+    document.querySelectorAll('#coverSeg button').forEach(b => b.classList.toggle('on', b.dataset.cover === m));
+    $('coverFrame').style.display = m === 'frame' ? '' : 'none';
+    $('coverImage').style.display = m === 'image' ? '' : 'none';
+    if (m === 'frame') loadCoverVideo();
+  }
+  function loadCoverVideo() {
+    const v = $('coverVideo');
+    if (!S.file) { v.style.display = 'none'; return; }
+    if (v.dataset.key !== S.file.name + S.file.size) {
+      if (v.src) URL.revokeObjectURL(v.src);
+      v.src = URL.createObjectURL(S.file);
+      v.dataset.key = S.file.name + S.file.size;
+      $('coverRange').value = 0; $('coverSecLabel').textContent = `0.0${T('秒', 's')}`;
+    }
+    v.style.display = 'block';
+  }
+  async function toJpeg(file) {
+    const img = await createImageBitmap(file);
+    const scale = Math.min(1, 1080 / img.width, 1920 / img.height);
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return new Promise((resolve, reject) => c.toBlob(b => (b ? resolve(b) : reject(new Error(T('画像を変換できませんでした', 'Could not convert the image')))), 'image/jpeg', 0.9));
+  }
+  async function pickCover(file) {
+    try {
+      if (!/^image\//.test(file.type)) throw new Error(T('画像ファイルを選んでください', 'Please choose an image file'));
+      const blob = await toJpeg(file);
+      if (blob.size > 8 * 1048576) throw new Error(T('画像が大きすぎます（8MBまで）', 'The image is too large (max 8 MB)'));
+      S.coverBlob = blob;
+      const pv = $('coverPreview');
+      if (pv.src) URL.revokeObjectURL(pv.src);
+      pv.src = URL.createObjectURL(blob); pv.style.display = '';
+      $('coverDrop').classList.add('has');
+      $('coverDrop').textContent = file.name;
+    } catch (e) { toast(errMsg(e), true); }
+  }
+
+  // ----- TikTok：投稿先の情報（投稿画面を開くたびに取り直す＝TikTokの決まり） -----
+  function ttOn() { const c = $('targets') && $('targets').querySelector('[data-check="tiktok"]'); return !!c && c.checked; }
+  async function loadTtCreator() {
+    if (!$('ttBox')) return;
+    if (!ttOn()) { S.tt = null; renderTtBox(); return; }
+    const aid = keepVal('acc_tiktok');
+    const t = S.tt = { aid, loading: true };
+    renderTtBox();
+    try { t.info = await api('ttCreatorInfo', { aid }); } catch (e) { t.error = errMsg(e); }
+    t.loading = false;
+    if (S.tt === t) renderTtBox();
+  }
+  function ttBoxHtml() {
+    const t = S.tt || {};
+    if (t.loading) return `<div class="muted" style="margin-top:8px">${T('TikTokアカウントの情報を読み込み中…', 'Loading your TikTok account info…')}</div>`;
+    if (t.error) return `<div class="note err">${esc(t.error)}</div>`;
+    const c = t.info;
+    if (!c) return '';
+    if (!c.canPost) return `<div class="note err">${T('いまこのTikTokアカウントからは投稿できません。時間をおいてやり直してください', 'This TikTok account cannot post right now. Please try again later')}（${esc(c.reason || '')}）</div>`;
+    const labels = TT_PRIVACY();
+    const off = `<span class="muted">${T('（このアカウントの設定でオフ）', ' (turned off in your account settings)')}</span>`;
+    const tooLong = c.maxDurationSec && S.fileSec > c.maxDurationSec;
+    return `
+      <div class="row" style="margin-top:10px;gap:8px">
+        ${c.avatar ? `<img src="${esc(c.avatar)}" alt="" style="width:32px;height:32px;border-radius:50%">` : ''}
+        <span>${T('投稿先：', 'Posting to: ')}<b>${esc(c.nickname)}</b> <span class="muted">${c.username ? '@' + esc(c.username) : ''}</span></span>
+      </div>
+      ${tooLong ? `<div class="note err">${T(`この動画は${Math.round(S.fileSec)}秒あります。このアカウントで投稿できるのは${c.maxDurationSec}秒までです`, `This video is ${Math.round(S.fileSec)} seconds long. This account can post up to ${c.maxDurationSec} seconds.`)}</div>` : ''}
+      <label class="f">${T('公開範囲', 'Who can view this video')} <span class="muted">${T('（選んでください）', '(required)')}</span></label>
+      <div class="checks">${c.privacyOptions.map(v => `<label><input type="radio" name="ttPrivacy" data-keep="ttPrivacy" value="${esc(v)}"> ${esc(labels[v] || v)}</label>`).join('')}</div>
+      <label class="f">${T('許可する機能', 'Allow users to')} <span class="muted">${T('（初期状態はすべてオフ）', '(all off by default)')}</span></label>
+      <div class="checks">
+        <label><input type="checkbox" data-keep="ttComment" ${c.commentDisabled ? 'disabled' : ''}> ${T('コメント', 'Comment')}${c.commentDisabled ? off : ''}</label>
+        <label><input type="checkbox" data-keep="ttDuet" ${c.duetDisabled ? 'disabled' : ''}> ${T('デュエット', 'Duet')}${c.duetDisabled ? off : ''}</label>
+        <label><input type="checkbox" data-keep="ttStitch" ${c.stitchDisabled ? 'disabled' : ''}> ${T('ステッチ', 'Stitch')}${c.stitchDisabled ? off : ''}</label>
+      </div>
+      <label class="f">${T('商用コンテンツの開示', 'Disclose video content')}</label>
+      <div class="checks"><label><input type="checkbox" data-keep="ttCommercial"> ${T('この動画は商品・サービス・ブランドを宣伝しています', 'This video promotes goods, services or a brand')}</label></div>
+      <div id="ttCommercialBox" style="display:none;margin-left:22px">
+        <div class="checks" style="display:flex;flex-direction:column;align-items:flex-start">
+          <label><input type="checkbox" data-keep="ttYourBrand"> ${T('自社ブランド（Your brand）', 'Your brand')} <span class="muted">${T('自分や自社の宣伝', 'Promoting yourself or your own business')}</span></label>
+          <label><input type="checkbox" data-keep="ttBranded"> ${T('ブランドコンテンツ（Branded content）', 'Branded content')} <span class="muted">${T('他社から依頼・報酬を受けた宣伝', 'Promoting another brand or a third party')}</span></label>
+        </div>
+        <div class="muted small" id="ttCommercialNote" style="margin-top:6px"></div>
+      </div>`;
+  }
+  function renderTtBox() {
+    const box = $('ttBox');
+    if (box) { const keep = readKeep(box); box.innerHTML = ttBoxHtml(); writeKeep(box, keep); }
+    ttSync();
+  }
+  function ttSync() {
+    const box = $('ttBox');
+    const consent = $('ttConsent');
+    if (!consent) return;
+    const on = ttOn() && box && S.tt && S.tt.info && S.tt.info.canPost;
+    if (!on) { consent.style.display = 'none'; return; }
+    const commercial = keepVal('ttCommercial');
+    $('ttCommercialBox').style.display = commercial ? '' : 'none';
+    const yours = commercial && keepVal('ttYourBrand');
+    const branded = commercial && keepVal('ttBranded');
+    const selfOpt = box.querySelector('[data-keep="ttPrivacy"][value="SELF_ONLY"]');
+    if (selfOpt) {
+      selfOpt.disabled = !!branded;
+      if (branded) selfOpt.checked = false;
+      selfOpt.parentElement.title = branded ? T('ブランドコンテンツは「自分のみ」にできません', 'Branded content cannot be private') : '';
+      selfOpt.parentElement.style.opacity = branded ? '.45' : '';
+    }
+    const brandedBox = box.querySelector('[data-keep="ttBranded"]');
+    if (brandedBox) brandedBox.disabled = keepVal('ttPrivacy') === 'SELF_ONLY';
+    $('ttCommercialNote').textContent = !commercial ? ''
+      : branded ? T('TikTokでは「Paid partnership（タイアップ投稿）」と表示されます。', 'Your video will be labeled "Paid partnership".')
+      : yours ? T('TikTokでは「Promotional content（プロモーション）」と表示されます。', 'Your video will be labeled "Promotional content".')
+      : T('「自社ブランド」か「ブランドコンテンツ」の少なくとも一方を選んでください。', 'Select "Your brand", "Branded content", or both.');
+    const music = `<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">${T('音楽の使用に関する確認（Music Usage Confirmation）', 'Music Usage Confirmation')}</a>`;
+    const bc = `<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">${T('ブランドコンテンツポリシー（Branded Content Policy）', 'Branded Content Policy')}</a>`;
+    consent.innerHTML = T(
+      `「予約する」を押すと、TikTokの${branded ? bc + 'と' : ''}${music}に同意したことになります。投稿後、TikTokに反映されるまで数分かかることがあります。`,
+      `By posting, you agree to TikTok's ${branded ? bc + ' and ' : ''}${music}. It may take a few minutes for your post to appear on TikTok.`);
+    consent.style.display = '';
+  }
+
+  // ----- 動画のアップロード（まずブラウザからドライブへ直接、だめなら裏方経由） -----
+  function readChunk(file, start, end) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1] || '');
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(file.slice(start, end));
+    });
+  }
+  const blockLeave = e => { e.preventDefault(); e.returnValue = ''; };
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, ng) => setTimeout(() => ng(new Error('timeout')), ms))]);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function putDirect(url, blob, start, total, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', url);
+      xhr.setRequestHeader('Content-Range', `bytes ${start}-${start + blob.size - 1}/${total}`);
+      xhr.timeout = 300000;
+      xhr.upload.onprogress = e => onProgress(e.loaded);
+      xhr.onload = () => {
+        if (xhr.status === 200 || xhr.status === 201) {
+          let id = '';
+          try { id = JSON.parse(xhr.responseText).id; } catch (e) { /* 下で状態確認する */ }
+          return resolve(id ? { done: true, fileId: id } : { done: false, received: total });
+        }
+        if (xhr.status === 308) {
+          const m = String(xhr.getResponseHeader('Range') || '').match(/bytes=0-(\d+)/);
+          return resolve({ done: false, received: m ? Number(m[1]) + 1 : start + blob.size });
+        }
+        reject(new Error(`HTTP ${xhr.status}`));
+      };
+      xhr.onerror = () => reject(new Error('network'));
+      xhr.ontimeout = () => reject(new Error('timeout'));
+      xhr.send(blob);
+    });
+  }
+  async function uploadFile(file, kind) {
+    const mime = file.type || (/\.mov$/i.test(file.name) ? 'video/quicktime' : 'video/mp4');
+    const bar = $('prog'), label = $('progText');
+    const what = kind === 'cover' ? T('サムネイル画像', 'Cover image') : T('動画', 'Video');
+    bar.style.display = 'block'; label.style.display = 'block';
+    label.textContent = T(`${what}のアップロードを始めています…（終わるまでこの画面を閉じないでください）`, `Starting upload of ${what.toLowerCase()}… Please keep this page open.`);
+    window.addEventListener('beforeunload', blockLeave);
+    try {
+      const begin = await api('uploadBegin', { name: file.name, mime, size: file.size, kind, origin: location.origin });
+      let mode = begin.directUrl ? 'direct' : 'relay';
+      let directOk = false, off = 0, retries = 0;
+      const show = (inflight, note) => {
+        const now = off + (inflight || 0);
+        const pct = Math.round(now / file.size * 100);
+        bar.firstElementChild.style.width = `${pct}%`;
+        label.textContent = note || T(`${what}をアップロード中 ${pct}%（${(now / 1048576).toFixed(1)} / ${(file.size / 1048576).toFixed(1)}MB）。終わるまでこの画面を閉じないでください`, `Uploading ${pct}% (${(now / 1048576).toFixed(1)} / ${(file.size / 1048576).toFixed(1)} MB). Please keep this page open.`);
+      };
+      while (off < file.size) {
+        try {
+          let r;
+          if (mode === 'direct') {
+            r = await putDirect(begin.directUrl, file.slice(off, Math.min(off + begin.directChunk, file.size)), off, file.size, l => show(l));
+            directOk = true;
+          } else {
+            const data = await readChunk(file, off, Math.min(off + begin.chunk, file.size));
+            r = await withTimeout(api('uploadChunk', { uploadId: begin.uploadId, offset: off, data }), 90000);
+          }
+          if (r.done) return r.fileId;
+          if (r.received > off) retries = 0;
+          off = r.received;
+          show();
+        } catch (e) {
+          if (mode === 'direct' && !directOk) mode = 'relay';
+          else if (++retries > 6) throw new Error(T(`アップロードが何度も途中で止まりました（${(off / 1048576).toFixed(1)}MBまで送信済み）。通信の安定した場所でもう一度お試しください`, 'The upload kept stopping. Please try again on a stable connection.'));
+          else { show(0, T(`通信が止まったので、続きから送り直しています…（${retries}回目）`, `Connection interrupted. Resuming… (attempt ${retries})`)); await sleep(2000 * retries); }
+          try {
+            const st = await withTimeout(api('uploadStatus', { uploadId: begin.uploadId }), 90000);
+            if (st.done) return st.fileId;
+            off = st.received;
+          } catch (e2) { /* 同じ位置からもう一度送る */ }
+        }
+      }
+      const st = await api('uploadStatus', { uploadId: begin.uploadId });
+      if (st.done) return st.fileId;
+      throw new Error(T('アップロードが最後まで終わりませんでした', 'The upload did not finish'));
+    } finally {
+      window.removeEventListener('beforeunload', blockLeave);
+    }
+  }
+
+  async function submit(btn) {
+    const ids = selectedTargets();
+    if (!ids.length) throw new Error(T('投稿先を1つ以上選んでください', 'Choose at least one destination'));
+    if (!S.file) throw new Error(T('動画を選んでください', 'Please choose a video'));
+    if (/webm$/i.test(S.file.type) && ids.some(id => ['instagram', 'threads'].includes(id))) throw new Error(T('Instagram・ThreadsにはWebMを使えません。MP4かMOVにしてください', 'Instagram and Threads do not accept WebM. Please use MP4 or MOV'));
+    if (ids.includes('threads') && captionLen() > 500) throw new Error(T('Threadsの本文は500文字までです', 'Threads text is limited to 500 characters'));
+    if (ids.includes('tiktok')) {
+      const c = S.tt && S.tt.info;
+      if (!c) throw new Error(T('TikTokアカウントの情報を読み込めていません。少し待つか、投稿先を選び直してください', 'Your TikTok account info has not loaded yet. Please wait or reselect the account'));
+      if (!c.canPost) throw new Error(T('いまこのTikTokアカウントからは投稿できません', 'This TikTok account cannot post right now'));
+      if (c.maxDurationSec && S.fileSec > c.maxDurationSec) throw new Error(T(`TikTokに投稿できるのは${c.maxDurationSec}秒までです`, `TikTok allows up to ${c.maxDurationSec} seconds for this account`));
+      if (!keepVal('ttPrivacy')) throw new Error(T('TikTokの公開範囲を選んでください', 'Choose who can view this video on TikTok'));
+      if (keepVal('ttCommercial') && !keepVal('ttYourBrand') && !keepVal('ttBranded')) throw new Error(T('商用コンテンツの開示で「自社ブランド」か「ブランドコンテンツ」を選んでください', 'Select "Your brand" or "Branded content"'));
+    }
+    const ytTitle = keepVal('ytTitle').trim() || $('fBody').value.trim().split('\n')[0].slice(0, 100);
+    if (ids.includes('youtube') && !ytTitle) throw new Error(T('YouTubeのタイトルを入れてください', 'Please enter a YouTube title'));
+    const when = whenMs();
+    if (when && when < Date.now()) throw new Error(T('過ぎた時刻は選べません', 'Please choose a future time'));
+    if (S.cover === 'image' && !S.coverBlob) throw new Error(T('サムネイル画像を選んでください', 'Please choose a cover image'));
+    const arg = {
+      targets: ids.map(id => ({ platform: id, aid: keepVal(`acc_${id}`) })),
+      body: $('fBody').value, hashtags: $('fTags').value, scheduledAt: when,
+      tiktok: {
+        privacy: keepVal('ttPrivacy'), allowComment: keepVal('ttComment'), allowDuet: keepVal('ttDuet'), allowStitch: keepVal('ttStitch'),
+        commercial: keepVal('ttCommercial'), yourBrand: keepVal('ttYourBrand'), branded: keepVal('ttBranded'), agreed: ids.includes('tiktok'),
+      },
+      youtube: { title: ytTitle, privacy: keepVal('ytPrivacy') || 'public', madeForKids: keepVal('ytKids') },
+      cover: { mode: S.cover },
+    };
+    if (S.cover === 'frame') arg.cover.ms = Math.round(Number($('coverRange').value) * 1000);
+    S.uploading = true;
+    try {
+      arg.fileId = await uploadFile(S.file, 'video');
+      if (S.cover === 'image') arg.cover.fileId = await uploadFile(new File([S.coverBlob], 'cover.jpg', { type: 'image/jpeg' }), 'cover');
+      $('progText').textContent = T('予約を保存しています…', 'Saving your post…');
+      S.data = await api('createPost', arg);
+    } finally {
+      S.uploading = false;
+    }
+    toast(T(`${ids.length}件予約しました`, `Scheduled ${ids.length} post${ids.length > 1 ? 's' : ''}`));
+    S.filter = 'open';
+    setTab('posts');
+  }
+
+  // ----- 運営 -----
+  async function loadAdmin() {
+    try { S.admin = await api('adminState'); } catch (e) { $('view').innerHTML = `<div class="note err">${esc(errMsg(e))}</div>`; return; }
+    if (S.tab === 'admin') $('view').innerHTML = adminHtml();
+  }
+  function adminHtml() {
+    const a = S.admin;
+    const field = (k, label, ph) => `<label class="f">${label} <span class="muted">${esc(k)}</span></label><input type="text" data-admin="${k}" value="${esc(a.settings[k] || '')}" placeholder="${esc(ph || (a.defaults[k] ? T('空なら ', 'Default ') + a.defaults[k] : ''))}">`;
+    const pfs = a.platforms.map(p => {
+      const s = p.settings;
+      const keyName = p.id === 'tiktok' ? 'clientKey' : p.id === 'youtube' ? 'clientId' : 'appId';
+      const secretName = p.id === 'tiktok' || p.id === 'youtube' ? 'clientSecret' : 'appSecret';
+      return `<div class="panel" data-pfset="${p.id}">
+        <div class="row"><h3 class="grow">${esc(p.label)}</h3><span class="badge ${p.configured ? 'b-done' : 'b-waiting'}">${p.configured ? T('キー登録済み', 'Keys set') : T('キー未登録', 'No keys')}</span></div>
+        <label class="f">${T('出し方', 'Availability')}</label>
+        <select data-k="state">${[['on', T('使える', 'Available')], ['soon', T('近日対応として見せる', 'Show as coming soon')], ['off', T('出さない', 'Hidden')]].map(([v, l]) => `<option value="${v}" ${p.state === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <label class="f">${keyName}</label><input type="text" data-k="${keyName}" value="${esc(s[keyName] || '')}" autocomplete="off">
+        <label class="f">${secretName} <span class="muted">${s.hasSecret ? T('（登録済み）', '(set)') : T('（未登録）', '(not set)')}</span></label><input type="text" data-k="${secretName}" value="" placeholder="${T('変えるときだけ入力', 'Enter only to change')}" autocomplete="off">
+        <label class="f">${T('戻り先（任意）', 'Redirect URI (optional)')} <span class="muted">${esc(p.redirectUri)}</span></label><input type="text" data-k="redirectUri" value="" placeholder="${T('空なら上のURL', 'Blank = URL above')}">
+      </div>`;
+    }).join('');
+    const c = a.counts;
+    return `
+      <div class="panel">
+        <h3>${T('いまの状況', 'Status')}</h3>
+        <dl class="kv">
+          <dt>${T('利用者', 'Users')}</dt><dd>${c.users}</dd>
+          <dt>${T('接続', 'Connections')}</dt><dd>${c.accounts}</dd>
+          <dt>${T('これから送る予約', 'Open posts')}</dt><dd>${c.openPosts}</dd>
+          <dt>${T('今日の予約（全員）', 'Today (all users)')}</dt><dd>${c.today} / ${c.dailyLimitAll}</dd>
+          <dt>${T('合鍵などの保存量', 'Script properties')}</dt><dd>${c.propsKb}KB / ${c.propsMaxKb}KB</dd>
+          <dt>${T('保存先', 'Database')}</dt><dd>${a.dbUrl ? `<a href="${esc(a.dbUrl)}" target="_blank" rel="noopener">${T('スプレッドシート', 'Spreadsheet')}</a>` : '—'}</dd>
+          <dt>${T('裏方のURL', 'Backend URL')}</dt><dd class="small">${esc(a.serviceUrl)}</dd>
+        </dl>
+        <div class="row" style="margin-top:12px;gap:8px">
+          <label class="checks" style="margin:0"><label style="margin:0"><input type="checkbox" id="trigger" ${a.triggerOn ? 'checked' : ''}> ${T('自動実行（10分ごと）', 'Run every 10 minutes')}</label></label>
+          <button class="btn sm ghost" data-act="runNow">${T('今すぐ実行', 'Run now')}</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>${T('共通の設定', 'General')}</h3>
+        ${field('GOOGLE_CLIENT_ID', T('ログイン用クライアントID', 'Google sign-in client ID'), 'xxxx.apps.googleusercontent.com')}
+        ${field('DAILY_LIMIT_USER', T('1人1日の本数', 'Posts per user per day'))}
+        ${field('DAILY_LIMIT_ALL', T('全員で1日の本数', 'Posts per day (all users)'))}
+        ${field('MAX_OPEN_USER', T('1人が持てる予約', 'Open posts per user'))}
+        ${field('MAX_VIDEO_MB', T('動画の上限（MB）', 'Max video size (MB)'))}
+        ${field('MAX_ACCOUNTS_PER_PF', T('1つのSNSにつなげる数', 'Accounts per platform'))}
+        ${field('MAX_USERS', T('登録できる人数', 'Max users'), T('空なら 500', 'Default 500'))}
+        ${field('ADMIN_EMAILS', T('運営者のメール（カンマ区切り）', 'Admin emails (comma separated)'))}
+      </div>
+      ${pfs}
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-act="adminSave">${T('保存', 'Save')}</button></div>`;
+  }
+  function adminPayload() {
+    const out = { settings: {} };
+    document.querySelectorAll('[data-admin]').forEach(el => { out.settings[el.dataset.admin] = el.value; });
+    document.querySelectorAll('[data-pfset]').forEach(box => {
+      const o = {};
+      box.querySelectorAll('[data-k]').forEach(el => { if (el.value !== '' || el.dataset.k === 'state' || /Key$|Id$/.test(el.dataset.k)) o[el.dataset.k] = el.value; });
+      out[box.dataset.pfset] = o;
+    });
+    return out;
+  }
+
+  // ----- 操作 -----
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('[data-tab]');
+    if (tab) return setTab(tab.dataset.tab);
+    const f = e.target.closest('[data-filter]');
+    if (f) { S.filter = f.dataset.filter; return renderTab(); }
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'lang') { if (S.uploading) return; window.toggleLang(); return S.data ? renderMain() : S.session ? boot() : renderLogin(); }
+    if (act === 'reload') return location.reload();
+    if (act === 'logout') { setSession(''); S.data = null; return renderLogin(); }
+    if (act === 'fakeLogin') { const name = prompt('確認用の名前（英数字）', 'demo') || ''; if (name) onCredential(C.fakeToken(name.replace(/\W/g, '') || 'demo', S.cfg.googleClientId)); return; }
+    if (act === 'agree') {
+      return busy(b, async () => {
+        if (b.dataset.new === '1') {
+          const r = await api('login', { idToken: S.idToken, agree: true });
+          setSession(r.session);
+        } else {
+          await api('agree');
+        }
+        S.tab = 'accounts';
+        boot();
+      });
+    }
+    if (act === 'goNew') return setTab('new');
+    if (act === 'goAccounts') return setTab('accounts');
+    if (act === 'connect') return busy(b, async () => { const r = await api('connectLink', { platform: b.dataset.pf, reconnect: !!b.dataset.re }); location.assign(r.url); });
+    if (act === 'check') return busy(b, async () => { const d = await api('checkAccount', { platform: b.dataset.pf, aid: b.dataset.aid }); S.data = d; renderTab(); toast(d.check.message, !d.check.ok); });
+    if (act === 'disconnect') {
+      if (!confirm(T(`「${b.dataset.name}」の接続を外しますか？（TikTok側の許可も取り消します）`, `Disconnect "${b.dataset.name}"? (This also revokes the authorization on the platform.)`))) return;
+      return busy(b, async () => { S.data = await api('disconnect', { platform: b.dataset.pf, aid: b.dataset.aid }); renderTab(); toast(T('接続を外しました', 'Disconnected')); });
+    }
+    if (act === 'retry') return busy(b, async () => { S.data = await api('retryPost', { id: b.dataset.id }); renderTab(); toast(T('次の処理で送り直します', 'Will retry shortly')); });
+    if (act === 'delPost') {
+      if (!confirm(T('この予約を削除しますか？', 'Delete this scheduled post?'))) return;
+      return busy(b, async () => { S.data = await api('deletePost', { id: b.dataset.id }); renderTab(); toast(T('削除しました', 'Deleted')); });
+    }
+    if (act === 'submit') return busy(b, () => submit(b));
+    if (act === 'signOutAll') {
+      if (!confirm(T('すべての端末からログアウトしますか？', 'Sign out on all devices?'))) return;
+      return busy(b, async () => { await api('signOutAll'); setSession(''); renderLogin(T('すべての端末からログアウトしました。', 'Signed out on all devices.')); });
+    }
+    if (act === 'deleteMe') {
+      if (!confirm(T('退会すると、接続・予約・動画・記録・登録情報がすべて削除され、元に戻せません。退会しますか？', 'Deleting your account permanently removes all connections, posts, videos, records and your registration. Continue?'))) return;
+      if (!confirm(T('本当に退会しますか？', 'Are you sure?'))) return;
+      return busy(b, async () => { await api('deleteMe', { confirm: 'DELETE' }); setSession(''); renderLogin(T('退会しました。ご利用ありがとうございました。データはすべて削除しました。', 'Your account and data have been deleted. Thank you for using Camys Studio.')); });
+    }
+    if (act === 'runNow') return busy(b, async () => { toast(T('実行しています…', 'Running…')); const r = await api('adminRun'); toast(r.result || T('送るものはありませんでした', 'Nothing to send')); loadAdmin(); });
+    if (act === 'adminSave') return busy(b, async () => { S.admin = await api('adminSave', adminPayload()); $('view').innerHTML = adminHtml(); S.cfg = null; toast(T('保存しました', 'Saved')); });
+  });
+  document.addEventListener('change', e => {
+    if (e.target.id === 'trigger') {
+      const on = e.target.checked;
+      busy(null, async () => { S.admin = await api('adminTrigger', { on }); toast(on ? T('自動実行をオンにしました', 'Scheduler on') : T('自動実行をオフにしました', 'Scheduler off')); });
+    }
+  });
+
+  // 一覧と記録は1分ごとに取り直す（入力中の「新しく予約」は描き直さない）
+  setInterval(() => {
+    if (document.hidden || !S.data || S.uploading || !['posts', 'me'].includes(S.tab)) return;
+    refresh().catch(() => { /* 次の回で取り直す */ });
+  }, 60000);
+
+  S.session = store.get(SKEY);
+  boot();
+})();
 </script>
 </body></html>

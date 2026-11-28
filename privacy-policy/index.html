@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja" data-l="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Camys Studio</title>
-<meta name="description" content="Camys Studio — schedule short videos to TikTok, Instagram, YouTube and Threads.">
+<meta name="description" content="Camys Studio — free short-video scheduling for creators and small businesses. Schedule and publish to your own TikTok account.">
 <link rel="icon" href="/icon.png"><style>
   :root { --ink: #1d2330; --sub: #5b6478; --line: #e3e6ec; --bg: #fff; --soft: #f5f7fb; --brand: #2f5bea; --brand-ink: #fff; }
   * { box-sizing: border-box; }
@@ -9,7 +9,7 @@
   a { color: var(--brand); }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
   .narrow { max-width: 760px; }
-  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
   header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
   .brand img { width: 32px; height: 32px; border-radius: 8px; }
@@ -21,18 +21,23 @@
   .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
   .hero h1 { font-size: 40px; line-height: 1.25; margin: 0 0 8px; }
   .hero .ja-name { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
-  .hero p.lead { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+  .hero p.lead { font-size: 18px; max-width: 660px; margin: 0 0 24px; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .sub { color: var(--sub); font-size: 14px; margin-top: 14px; }
   section { padding: 40px 0; border-top: 1px solid var(--line); }
   section h2 { font-size: 24px; margin: 0 0 16px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
   .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
   .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  .tag.on { background: #e6f6ed; color: #1c8a4d; } .tag.soon { background: #fff4dc; color: #8a6100; }
   ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
   ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
   ul.checks { padding-left: 20px; }
+  .price { border: 2px solid var(--brand); border-radius: 16px; padding: 20px 22px; max-width: 520px; }
+  .price .big { font-size: 32px; font-weight: 700; }
   details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   .doc { padding: 32px 0 48px; }
@@ -59,71 +64,119 @@
   <nav>
     <a href="/#features"><span lang="ja">機能</span><span lang="en">Features</span></a>
     <a href="/#how"><span lang="ja">使い方</span><span lang="en">How it works</span></a>
+    <a href="/#pricing"><span lang="ja">料金</span><span lang="en">Pricing</span></a>
     <a href="/#faq">FAQ</a>
     <a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms</span></a>
     <a href="/privacy-policy/"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a>
-    <a class="btn" style="padding:6px 14px" href="/app/"><span lang="ja">ログイン</span><span lang="en">Sign in</span></a>
+    <a class="btn" style="padding:6px 14px" href="/app/"><span lang="ja">無料ではじめる</span><span lang="en">Get started free</span></a>
     <button class="lang" type="button" onclick="toggleLang()"><span lang="ja">English</span><span lang="en">日本語</span></button>
   </nav>
 </div></header>
 <div class="wrap narrow doc"><div lang="ja">
-    <h1>プライバシーポリシー</h1>
-    <p>Camys（キャマイズ）（以下「運営者」）は、「Camys Studio」（以下「本サービス」）における利用者の情報を、以下のとおり取り扱います。</p>
-    <h2>1. 取得する情報</h2>
-    <ul>
-      <li>連携したアカウントの識別子と表示名（TikTokのopen_id、InstagramのアカウントIDとユーザーネーム、YouTubeのチャンネルIDとチャンネル名、ThreadsのユーザーIDとユーザーネーム）</li>
-      <li>各サービスから発行されるアクセストークンおよびリフレッシュトークン</li>
-      <li>投稿のために利用者または運営者が用意した動画、キャプション、予約日時</li>
-      <li>下書きの通知先として登録されたメールアドレス（登録した場合のみ）</li>
-    </ul>
-    <h2>2. 利用目的</h2>
-    <p>取得した情報は、利用者が予約した動画を各サービスへ送信・公開すること、その状況を確認すること、およびTikTokの下書きが届いたことを通知することにのみ利用します。広告や他の目的には利用しません。</p>
-    <h2>3. 保存場所と保存期間</h2>
-    <p>情報はGoogleのクラウド（Google Apps Script および Google ドライブ）上に保存します。送信が終わった予約の記録は約30日で削除します。トークンは、連携の解除、アカウントの削除、または契約の終了時に削除します。</p>
-    <h2>4. 第三者への提供</h2>
-    <p>動画とキャプションは、投稿のために利用者が選んだサービス（TikTok・Instagram・YouTube・Threads）へ送信します。InstagramとThreadsへの投稿では、各サービスが動画を取り込む間だけ、Googleドライブ上の動画を「リンクを知っている人が閲覧できる」状態にし、取り込みが終わった時点で元に戻します。法令に基づく場合を除き、それ以外の第三者に情報を提供することはありません。</p>
-    <h2>5. 連携の解除と削除の依頼</h2>
-    <ul>
-      <li>TikTok：アプリの「設定とプライバシー」→「セキュリティと権限」→「アプリとサービスの権限」</li>
-      <li>Instagram：アプリの「設定とアクティビティ」→「ウェブサイトのアクセス許可」→「アプリとウェブサイト」</li>
-      <li>YouTube：Googleアカウントの「セキュリティ」→「サードパーティ製のアプリとサービスへの接続」</li>
-      <li>Threads：アプリの「設定」→「アカウント」→「ウェブサイトのアクセス許可」</li>
-    </ul>
-    <p>上記からいつでも連携を解除できます（各アプリの画面の名前は変わることがあります）。</p>
-    <p>保存している情報の削除をご希望の場合は、下記までご連絡ください。</p>
-    <h2>6. 改定</h2>
-    <p>本ポリシーは必要に応じて改定し、改定後の内容は本ページに掲載した時点から効力を生じます。</p>
-    <p>制定日：2026年10月26日　改定日：2026年11月4日</p>
-    <p>お問い合わせは、運営者の担当窓口までご連絡ください。</p></div><div lang="en">
+  <h1>プライバシーポリシー</h1>
+  <p>株式会社Camys（以下「運営者」）は、ショート動画の予約投稿サービス「Camys Studio」（以下「本サービス」）における利用者の情報を、次のとおり取り扱います。</p>
+  <h2>1. 取得する情報</h2>
+  <ul>
+    <li><b>Googleアカウントの情報</b>：Googleが発行する利用者ID、メールアドレス、名前（ログインと本人確認のため。Googleのパスワードは受け取りません）</li>
+    <li><b>連携したSNSアカウントの情報</b>：TikTokの open_id と表示名（ほかのSNSに対応したあとは、各SNSのアカウントIDとユーザーネーム・チャンネル名）。投稿画面では、投稿先を確かめていただくため、TikTokのニックネームとアイコンを表示します</li>
+    <li><b>各SNSが発行する接続のための情報</b>：アクセストークン・リフレッシュトークン（SNSのパスワードは受け取りません）</li>
+    <li><b>投稿のために利用者が用意したもの</b>：動画、サムネイル画像、キャプション、ハッシュタグ、予約日時、公開範囲などの投稿の設定</li>
+    <li><b>利用の記録</b>：予約・接続・送信の結果の記録</li>
+  </ul>
+  <p>ブラウザの保存領域（localStorage）には、ログインの状態と表示言語だけを保存します。広告や行動分析のためのCookieは使いません。</p>
+  <h2>2. 利用目的</h2>
+  <ul>
+    <li>ログインと本人確認</li>
+    <li>利用者が予約した動画を、利用者が選んだSNSアカウントへ、利用者が選んだ設定で送信・公開し、その状況をお知らせすること</li>
+    <li>利用の上限の管理と、不正な利用の防止</li>
+    <li>お問い合わせへの対応と、本サービスに関する重要なお知らせ</li>
+  </ul>
+  <p>取得した情報を広告に使ったり、販売したりすることはありません。</p>
+  <h2>3. TikTokから受け取る情報の扱い</h2>
+  <p>TikTokとの連携では、利用者の許可を得て、次の権限だけを使います。</p>
+  <ul>
+    <li><b>user.info.basic</b>：open_id・表示名・アイコン。どのアカウントに投稿するかを表示するためだけに使います。</li>
+    <li><b>video.publish</b>：利用者が選んだ動画を、利用者が選んだ公開範囲・設定でそのアカウントに投稿するためだけに使います。</li>
+  </ul>
+  <p>TikTokのフォロワーや他の利用者の情報を集めることはありません。</p>
+  <h2>4. 保存場所と保存期間</h2>
+  <p>情報は、Google LLC が提供するクラウド（Google Apps Script・Googleドライブ・Googleスプレッドシート）に保存します。保存先には日本国外のサーバーが含まれます。</p>
+  <ul>
+    <li>動画とサムネイル画像：投稿が終わってから3日以内、予約に使わなかったものは1日以内に削除します</li>
+    <li>予約と利用の記録：送信が終わってから30日で削除します</li>
+    <li>接続のための情報（トークン）：接続を外したとき、または退会したときに、すぐ削除します</li>
+    <li>Googleアカウントの情報：退会するまで保存し、退会したときに削除します</li>
+  </ul>
+  <p>削除した動画は、Googleドライブのゴミ箱を経て30日以内に完全に消去されます。</p>
+  <h2>5. 第三者への提供</h2>
+  <p>動画・キャプションと投稿の設定は、利用者が投稿先として選んだSNSへ送信します。それ以外に、法令に基づく場合を除き、利用者の同意なく第三者に情報を提供することはありません。</p>
+  <h2>6. 安全のための取り組み</h2>
+  <p>通信はすべて暗号化（HTTPS）しています。接続のための情報は利用者ごとに分けて保存し、利用者は自分の情報だけを見られます。運営者の中でも、情報を扱えるのはサービスの運営に必要な者に限ります。</p>
+  <h2>7. 連携の解除・退会・削除</h2>
+  <ul>
+    <li><b>連携の解除</b>：本サービスの「SNSの接続」画面の「接続を外す」で解除できます（TikTokの側の許可も取り消します）。TikTokアプリの「設定とプライバシー」→「セキュリティと権限」→「アプリとサービスの権限」からも解除できます。</li>
+    <li><b>退会</b>：本サービスの「アカウント」画面の「退会してデータを削除」で、利用者の情報・予約・連携・動画をすべて削除します。</li>
+    <li>メールでのご依頼にも対応します（下記の問い合わせ先）。</li>
+  </ul>
+  <h2>8. 開示・訂正・利用停止などのご請求</h2>
+  <p>ご本人から、保有している情報の開示・訂正・削除・利用停止のご請求があった場合は、ご本人であることを確認したうえで、法令に従って対応します。</p>
+  <h2>9. 改定</h2>
+  <p>本ポリシーは必要に応じて改定し、改定後の内容は本ページに掲載した時点から効力を生じます。重要な変更の場合は、次にログインしたときに改めて同意をお願いします。</p>
+  <p>制定日：2026年11月28日</p>
+  <p>運営者：株式会社Camys<br>お問い合わせ：<a href="mailto:popokaira1220@gmail.com">popokaira1220@gmail.com</a></p></div><div lang="en">
   <h1>Privacy Policy</h1>
-  <p>Camys（キャマイズ） (the "Operator") handles User information in "Camys Studio" (the "Service") as follows.</p>
+  <p>Camys Inc. (the "Operator") handles information about users of "Camys Studio" (the "Service"), a short-video scheduling service, as follows.</p>
   <h2>1. Information we collect</h2>
   <ul>
-    <li>Identifiers and display names of connected accounts (TikTok open_id, Instagram account ID and username, YouTube channel ID and name, Threads user ID and username)</li>
-    <li>Access tokens and refresh tokens issued by each platform</li>
-    <li>Videos, captions and schedules prepared by Users or the Operator for posting</li>
-    <li>Email addresses registered for draft notifications (only if registered)</li>
+    <li><b>Google account information</b>: the user ID issued by Google, your email address and name (for sign-in and identification; we never receive your Google password)</li>
+    <li><b>Connected social media accounts</b>: your TikTok open_id and display name (and, once other platforms are supported, each platform's account ID and username or channel name). On the posting screen we show your TikTok nickname and avatar so you can confirm where you are posting</li>
+    <li><b>Connection credentials issued by each platform</b>: access tokens and refresh tokens (we never receive your social media passwords)</li>
+    <li><b>Content you prepare for posting</b>: videos, cover images, captions, hashtags, schedules and post settings such as the privacy level</li>
+    <li><b>Activity records</b>: records of your schedules, connections and posting results</li>
   </ul>
+  <p>We store only your sign-in state and display language in your browser's local storage. We do not use cookies for advertising or tracking.</p>
   <h2>2. How we use it</h2>
-  <p>Information is used only to send and publish the videos Users schedule, to check their status, and to notify Users that a TikTok draft has arrived. It is never used for advertising or any other purpose.</p>
-  <h2>3. Storage and retention</h2>
-  <p>Information is stored on Google Cloud (Google Apps Script and Google Drive). Records of completed posts are deleted after about 30 days. Tokens are deleted when the User disconnects, the account is removed, or the contract ends.</p>
-  <h2>4. Sharing with third parties</h2>
-  <p>Videos and captions are sent only to the platforms the User selects (TikTok, Instagram, YouTube, Threads). For Instagram and Threads, the video on Google Drive is made viewable by link only while the platform imports it, and restored afterwards. Except as required by law, we do not share information with any other third party.</p>
-  <h2>5. Disconnecting and deletion requests</h2>
   <ul>
-    <li>TikTok: Settings and privacy → Security and permissions → App permissions</li>
-    <li>Instagram: Settings and activity → Website permissions → Apps and websites</li>
-    <li>YouTube: Google Account → Security → Third-party apps &amp; services</li>
-    <li>Threads: Settings → Account → Website permissions</li>
+    <li>To sign you in and identify you</li>
+    <li>To send and publish the videos you schedule to the accounts and with the settings you choose, and to show you their status</li>
+    <li>To manage usage limits and prevent abuse</li>
+    <li>To respond to inquiries and send important notices about the Service</li>
   </ul>
-  <p>To request deletion of stored information, please contact us below.</p>
-  <h2>6. Changes</h2>
-  <p>This policy may be revised as needed. The revised policy takes effect when posted on this page.</p>
-  <p>Established: October 26, 2026 / Revised: November 4, 2026</p>
-  <p>Contact: <span lang="ja">担当窓口までご連絡ください。</span><span lang="en">please contact your Camys representative.</span></p></div></div>
+  <p>We never use your information for advertising and never sell it.</p>
+  <h2>3. Information received from TikTok</h2>
+  <p>With your permission, the TikTok integration uses only the following scopes:</p>
+  <ul>
+    <li><b>user.info.basic</b>: open_id, display name and avatar — used only to show which account you are posting to.</li>
+    <li><b>video.publish</b>: used only to post the video you selected to your account, with the privacy level and settings you chose.</li>
+  </ul>
+  <p>We do not collect information about your followers or other TikTok users.</p>
+  <h2>4. Storage and retention</h2>
+  <p>Information is stored on cloud services provided by Google LLC (Google Apps Script, Google Drive and Google Sheets), which include servers outside Japan.</p>
+  <ul>
+    <li>Videos and cover images: deleted within 3 days after posting, or within 1 day if not used in a schedule</li>
+    <li>Schedules and activity records: deleted 30 days after posting</li>
+    <li>Connection credentials (tokens): deleted immediately when you disconnect or delete your account</li>
+    <li>Google account information: kept until you delete your account</li>
+  </ul>
+  <p>Deleted videos pass through Google Drive's trash and are permanently erased within 30 days.</p>
+  <h2>5. Sharing with third parties</h2>
+  <p>Videos, captions and post settings are sent to the platforms you choose as destinations. Except as required by law, we do not share your information with any other third party without your consent.</p>
+  <h2>6. Security</h2>
+  <p>All communication is encrypted (HTTPS). Connection credentials are stored separately for each user, and each user can see only their own information. Within the Operator, access is limited to the staff needed to run the Service.</p>
+  <h2>7. Disconnecting, deleting your account and data</h2>
+  <ul>
+    <li><b>Disconnect</b>: use "Disconnect" on the "Connections" screen (this also revokes the authorization on TikTok's side). You can also disconnect in the TikTok app: Settings and privacy → Security and permissions → App permissions.</li>
+    <li><b>Delete your account</b>: "Delete account and data" on the "Account" screen deletes all of your information, schedules, connections and videos.</li>
+    <li>You can also request deletion by email (see contact below).</li>
+  </ul>
+  <h2>8. Access, correction and other requests</h2>
+  <p>If you ask us to disclose, correct, delete or stop using the information we hold about you, we will respond in accordance with applicable law after confirming your identity.</p>
+  <h2>9. Changes</h2>
+  <p>We may revise this policy as needed. The revised policy takes effect when posted on this page. For important changes, we will ask for your consent again the next time you sign in.</p>
+  <p>Established: November 28, 2026</p>
+  <p>Operator: Camys Inc.<br>Contact: <a href="mailto:popokaira1220@gmail.com">popokaira1220@gmail.com</a></p></div></div>
 <footer class="bottom"><div class="wrap">
-  <span>© 2026 Camys Studio — <span lang="ja">運営：</span><span lang="en">Operated by </span>Camys（キャマイズ）</span>
+  <span>© 2026 Camys Studio — <span lang="ja">運営：</span><span lang="en">Operated by </span><span lang="ja">株式会社Camys</span><span lang="en">Camys Inc.</span></span>
   <a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms of Service</span></a>
   <a href="/privacy-policy/"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
   <a href="/#contact"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a>

@@ -1,13 +1,15 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camys Studio</title><style>
+<html lang="ja" data-l="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camys Studio — Connecting</title>
+<meta name="description" content="Camys Studio — free short-video scheduling for creators and small businesses. Schedule and publish to your own TikTok account.">
+<link rel="icon" href="/icon.png"><style>
   :root { --ink: #1d2330; --sub: #5b6478; --line: #e3e6ec; --bg: #fff; --soft: #f5f7fb; --brand: #2f5bea; --brand-ink: #fff; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
   a { color: var(--brand); }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
   .narrow { max-width: 760px; }
-  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
   header.top .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
   .brand img { width: 32px; height: 32px; border-radius: 8px; }
@@ -19,18 +21,23 @@
   .hero { padding: 56px 0 40px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); }
   .hero h1 { font-size: 40px; line-height: 1.25; margin: 0 0 8px; }
   .hero .ja-name { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
-  .hero p.lead { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+  .hero p.lead { font-size: 18px; max-width: 660px; margin: 0 0 24px; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .sub { color: var(--sub); font-size: 14px; margin-top: 14px; }
   section { padding: 40px 0; border-top: 1px solid var(--line); }
   section h2 { font-size: 24px; margin: 0 0 16px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
   .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
   .card p { margin: 0; color: var(--sub); font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  .tag.on { background: #e6f6ed; color: #1c8a4d; } .tag.soon { background: #fff4dc; color: #8a6100; }
   ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; position: relative; }
   ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
   ul.checks { padding-left: 20px; }
+  .price { border: 2px solid var(--brand); border-radius: 16px; padding: 20px 22px; max-width: 520px; }
+  .price .big { font-size: 32px; font-weight: 700; }
   details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   .doc { padding: 32px 0 48px; }
@@ -39,7 +46,44 @@
   footer.bottom .wrap { display: flex; gap: 16px; flex-wrap: wrap; }
   footer.bottom span { margin-right: auto; }
   html[data-l="en"] [lang="ja"], html[data-l="ja"] [lang="en"] { display: none !important; }
-  @media (max-width: 560px) { .hero h1 { font-size: 30px; } }</style></head>
-<body><div class="wrap" style="padding:48px 16px"><p>接続しています… / Connecting…</p></div>
-<script>location.replace("https://script.google.com/macros/s/AKfycbwTdJw0kUTAvf79o9Tm8HqDnaZppEAZ-cjP-eJUlPs-FS1otqr0rmn-6MVy_HLKn_J8/exec" + location.search);</script>
+  @media (max-width: 560px) { .hero h1 { font-size: 30px; } }</style><script>
+  (function () {
+    var l; try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (!l) l = /^ja/i.test(navigator.language || '') ? 'ja' : 'en';
+    document.documentElement.setAttribute('data-l', l);
+    document.documentElement.lang = l;
+    window.toggleLang = function () {
+      var n = document.documentElement.getAttribute('data-l') === 'ja' ? 'en' : 'ja';
+      document.documentElement.setAttribute('data-l', n); document.documentElement.lang = n;
+      try { localStorage.setItem('lang', n); } catch (e) {}
+    };
+  })();</script></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon.png" alt="">Camys Studio</a>
+  <nav><a href="/terms-of-service/"><span lang="ja">利用規約</span><span lang="en">Terms</span></a><a href="/privacy-policy/"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a></nav></div></header>
+<div class="wrap narrow" style="padding:48px 16px">
+  <h1 id="title" style="font-size:24px"><span lang="ja">接続しています…</span><span lang="en">Connecting…</span></h1>
+  <p id="body"><span lang="ja">そのままお待ちください。</span><span lang="en">Please wait a moment.</span></p>
+  <p><a class="btn" id="back" href="/app/#accounts"><span lang="ja">アプリに戻る</span><span lang="en">Back to the app</span></a></p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var arg = { code: q.get('code') || '', state: q.get('state') || '', error: q.get('error') || '', error_description: q.get('error_description') || '', error_reason: q.get('error_reason') || '' };
+  // 戻ってきたURLの code を履歴に残さない
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  var show = function (title, body) { document.getElementById('title').textContent = title; document.getElementById('body').textContent = body; };
+  if (!arg.code && !arg.error) { show('接続できませんでした / Could not connect', 'もう一度「つなぐ」からやり直してください。 / Please try connecting again.'); return; }
+  fetch("https://script.google.com/macros/s/AKfycbxnwKMoES3IaLOrYaS-QJwF-0dg9t2raKYyXEuwnQLV96aNIJrJS9cK0AoIlmnGweoR/exec", { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ method: 'oauthCallback', arg: arg }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      var r = (j && j.data) || {};
+      if (!j.ok) r = { ok: false, title: '接続できませんでした', body: (j.error && j.error.message) || '' };
+      var en = document.documentElement.getAttribute('data-l') === 'en';
+      show(r.title + (en ? (r.ok ? ' / Connected' : ' / Could not connect') : ''), r.body || '');
+      if (r.ok) setTimeout(function () { location.replace('/app/#accounts'); }, 2500);
+    })
+    .catch(function () { show('接続できませんでした / Could not connect', '通信できませんでした。「アプリに戻る」から、もう一度お試しください。 / Network error. Please go back and try again.'); });
+})();
+</script>
 </body></html>
