@@ -66,6 +66,81 @@
   <p id="body"><span lang="ja">そのままお待ちください。</span><span lang="en">Please wait a moment.</span></p>
   <p><a class="btn" id="back" href="/app/#accounts"><span lang="ja">アプリに戻る</span><span lang="en">Back to the app</span></a></p>
 </div>
+<script>// 裏方（public/gas）から日本語で届く「接続の結果」「投稿の結果」「記録」「待っている理由」を、英語表示のときに英語にする。
+// 裏方は日本語の文だけを返す（GASを変えずに済むよう、画面の側で訳す）。訳せない文はそのまま返す。
+// 裏方の文を変えたら、ここの規則も直すこと（test/run_public_test.js が裏方の実際の文を通して確かめている）。
+// 画面（/app/）と callback.html に埋め込まれ、window.CAMYS_EN として使う。テストからは require で読む。
+(function (root) {
+  const PRIVACY = { '公開': 'Everyone', '公開（全員）': 'Everyone', 'フォロワー': 'Followers', '友達': 'Friends', '友達（相互フォロー）': 'Friends', '自分のみ': 'Only me' };
+  const EXACT = {
+    // 接続の結果（callback.html）
+    '接続できました': 'Connected',
+    '接続できませんでした': 'Could not connect',
+    '確認中です': 'Checking…',
+    'リンクの期限が切れているか、すでに使われています。もう一度「つなぐ」からやり直してください。': 'This link has expired or has already been used. Please start again from "Connect".',
+    'ログインし直してから、もう一度つないでください。': 'Please sign in again, then connect again.',
+    '接続の処理をしています。少し待ってから「アプリに戻る」を押してください。': 'We are still connecting your account. Please wait a moment, then click "Back to the app".',
+    'アカウントのIDが取れませんでした': 'Could not get the account ID.',
+    // 投稿の結果（予約一覧）
+    '投稿しました': 'Posted',
+    'TikTokアプリの受信箱に届きました': 'Delivered to your TikTok inbox',
+    '送信済み・TikTokで処理中。次の自動確認（最大10分後）で完了になります': 'Sent. TikTok is processing it. It will be marked Done at the next automatic check (within 10 minutes).',
+    '送信が途中で止まりました。「やり直す」で最初から送り直します': 'Sending stopped partway. Click "Retry" to send it again from the start.',
+    'アカウントの接続が切れています。「SNSの接続」からつなぎ直してください': 'This account has been disconnected. Please reconnect it on the Connections screen.',
+    'TikTokからアップロード先が返ってきませんでした': 'TikTok did not return an upload URL.',
+    'このTikTokアカウントはつながっていません': 'This TikTok account is not connected.',
+    '公開範囲が選ばれていません': 'No privacy level was selected.',
+    // TikTokのエラー（public/gas/PfTikTok.gs の TT_ERROR_TEXT）
+    'TikTokの審査が終わるまでは、非公開アカウントにだけ投稿できます。TikTokアプリで「非公開アカウント」をオンにしてから「やり直す」を押してください': 'Until our TikTok review is complete, posts can only go to private accounts. Turn on "Private account" in the TikTok app, then click "Retry".',
+    '選んだ公開範囲はこのアカウントでは使えません。予約を作り直してください': 'The selected privacy level is not available for this account. Please create the post again.',
+    'このアカウントの1日の投稿数の上限に達しました。時間をおいて「やり直す」を押してください': 'This account has reached its daily posting limit. Please click "Retry" later.',
+    'このアカウントはTikTokから投稿を止められています': 'This account has been restricted from posting by TikTok.',
+    'TikTok側の1日の利用者数の上限に達しました。時間をおいて「やり直す」を押してください': 'TikTok\'s daily user limit has been reached. Please click "Retry" later.',
+    // 待っている理由
+    '予定時刻まで待機': 'Waiting for the scheduled time',
+    // 記録
+    '動画の送信完了。TikTok側の処理待ち': 'Video sent. Waiting for TikTok to process it',
+    '投稿完了': 'Posted',
+    '予約を削除しました': 'Deleted a scheduled post',
+    '登録しました（利用規約とプライバシーポリシーに同意）': 'Signed up (agreed to the Terms of Service and Privacy Policy)',
+    '改定した利用規約とプライバシーポリシーに同意しました': 'Agreed to the updated Terms of Service and Privacy Policy',
+    '公開しました': 'Published',
+  };
+  const RULES = [
+    [/^(.+?)の「([\s\S]*)」をつなぎました。$/, m => `Connected your ${m[1]} account "${m[2]}".`],
+    [/^返答: ([\s\S]*)$/, m => `Response from the platform: ${m[1]}`],
+    [/^(.+?)につなげるアカウントは(\d+)つまでです$/, m => `You can connect up to ${m[2]} ${m[1]} accounts.`],
+    [/^必要な権限が許可されていません（(.+)）。もう一度つないで、すべて許可してください。$/, m => `Required permissions were not granted (${m[1]}). Please connect again and allow all permissions.`],
+    [/^投稿しました（動画ID (.+)）$/, m => `Posted (video ID ${m[1]})`],
+    [/^(.+?)の回数制限に当たったので次回に回しました$/, m => `Hit the ${m[1]} rate limit. Will try again next time.`],
+    [/^(.+?)の1日の上限に達したので、時間をおいて送り直します$/, m => `Reached the ${m[1]} daily limit. Will try again later.`],
+    [/^TikTok側で失敗しました（(.*)）$/, m => `TikTok could not publish the video (${m[1] === '理由不明' ? 'unknown reason' : m[1]})`],
+    [/^動画が長すぎます（(\d+)秒。このアカウントの上限は(\d+)秒）$/, m => `The video is too long (${m[1]} seconds; this account allows up to ${m[2]} seconds)`],
+    [/^動画ファイルではありません（(.*)）。MP4・MOV・WebMに対応$/, m => `Not a video file (${m[1]}). MP4, MOV and WebM are supported`],
+    [/^TikTokの接続を更新できませんでした（([\s\S]*)）$/, m => `Could not refresh the TikTok connection (${toEn(m[1])})`],
+    [/^このアカウントでは公開範囲「(.+)」を選べません$/, m => `This account cannot use the privacy level "${PRIVACY[m[1]] || m[1]}"`],
+    [/^(.+?)はいま止めています$/, m => `${m[1]} is paused right now`],
+    [/^(.+?)のアカウントの接続がありません$/, m => `No ${m[1]} account is connected`],
+    [/^(.+?)の「([\s\S]*)」の接続が切れています$/, m => `The ${m[1]} account "${m[2]}" is disconnected`],
+    [/^送信開始 (.+)（([\d.]+)MB）$/, m => `Started sending ${m[1]} (${m[2]} MB)`],
+    [/^(?:取り込み開始|アップロード開始) (.+?)(?:（([\d.]+)MB）)?$/, m => `Started uploading ${m[1]}${m[2] ? ` (${m[2]} MB)` : ''}`],
+    [/^アップロード完了。(.+) に公開予約$/, m => `Uploaded. Scheduled to go public at ${m[1]}`],
+    [/^アップロード完了（(.+)）$/, m => `Uploaded (${m[1] === '公開' ? 'Public' : m[1] === '限定公開' ? 'Unlisted' : m[1] === '非公開' ? 'Private' : m[1]})`],
+    [/^接続しました（([\s\S]*)）$/, m => `Connected (${m[1]})`],
+    [/^接続を外しました（([\s\S]*)）$/, m => `Disconnected (${m[1]})`],
+    [/^予約しました（(.+)・([^・]+)）$/, m => `Scheduled (${m[1]}, ${m[2] === 'すぐ' ? 'now' : m[2]})`],
+    [/^エラー: ([\s\S]*)$/, m => `Error: ${toEn(m[1])}`],
+  ];
+  function toEn(s) {
+    const t = String(s == null ? '' : s);
+    if (Object.prototype.hasOwnProperty.call(EXACT, t)) return EXACT[t];
+    for (const [re, fn] of RULES) { const m = t.match(re); if (m) return fn(m); }
+    return t;
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { toEn, EXACT };
+  else root.CAMYS_EN = toEn;
+})(this);
+</script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
@@ -79,8 +154,10 @@
     .then(function (j) {
       var r = (j && j.data) || {};
       if (!j.ok) r = { ok: false, title: '接続できませんでした', body: (j.error && j.error.message) || '' };
+      // 英語表示なら、裏方の日本語の結果を英語にして出す（訳せない文はそのまま）
       var en = document.documentElement.getAttribute('data-l') === 'en';
-      show(r.title + (en ? (r.ok ? ' / Connected' : ' / Could not connect') : ''), r.body || '');
+      var tr = function (s) { return en && window.CAMYS_EN ? window.CAMYS_EN(s || '') : (s || ''); };
+      show(tr(r.title), tr(r.body));
       if (r.ok) setTimeout(function () { location.replace('/app/#accounts'); }, 2500);
     })
     .catch(function () { show('接続できませんでした / Could not connect', '通信できませんでした。「アプリに戻る」から、もう一度お試しください。 / Network error. Please go back and try again.'); });
