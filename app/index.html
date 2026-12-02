@@ -153,6 +153,9 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
     waiting: T('待機中', 'Waiting'), sending: T('送信中', 'Sending'), processing: T('処理中', 'Processing'),
     scheduled: T('YouTubeで予約済み', 'Scheduled on YouTube'), done: T('完了', 'Done'), error: T('エラー', 'Error'),
   });
+  // TikTokに送り終えて処理待ちのとき（裏方 PfTikTok.gs の TT_PROCESSING_MEMO と同じ文）
+  const TT_PROCESSING = () => T('送信済み・TikTokで処理中。次の自動確認（最大10分後）で完了になります',
+    'Sent. TikTok is processing it. It will be marked Done at the next automatic check (within 10 minutes).');
   const TT_PRIVACY = () => ({
     PUBLIC_TO_EVERYONE: T('公開（全員）', 'Everyone'), FOLLOWER_OF_CREATOR: T('フォロワー', 'Followers'),
     MUTUAL_FOLLOW_FRIENDS: T('友達（相互フォロー）', 'Friends'), SELF_ONLY: T('自分のみ', 'Only me'),
@@ -381,7 +384,8 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
         <div class="ttl" style="margin-top:6px">${esc(p.platform === 'youtube' && p.ytTitle ? p.ytTitle : p.fileName)}</div>
         ${p.platform === 'tiktok' && p.ttPrivacy ? `<div class="muted small">${T('公開範囲', 'Privacy')}：${esc(TT_PRIVACY()[p.ttPrivacy] || p.ttPrivacy)}</div>` : ''}
         ${p.caption ? `<div class="cap">${esc(p.caption)}</div>` : ''}
-        ${p.memo ? `<div class="note ${p.status === 'error' ? 'err' : 'muted'}">${linkify(p.memo)}</div>` : p.waitReason ? `<div class="note muted">${esc(p.waitReason)}</div>` : ''}
+        ${p.status === 'processing' && p.platform === 'tiktok' ? `<div class="note muted">${esc(TT_PROCESSING())}</div>`
+          : p.memo ? `<div class="note ${p.status === 'error' ? 'err' : 'muted'}">${linkify(p.memo)}</div>` : p.waitReason ? `<div class="note muted">${esc(p.waitReason)}</div>` : ''}
         <div class="row" style="margin-top:10px;gap:6px">
           ${p.status === 'error' ? `<button class="btn sm ghost" data-act="retry" data-id="${esc(p.id)}">${T('やり直す', 'Retry')}</button>` : ''}
           ${p.status !== 'sending' ? `<button class="btn sm danger" data-act="delPost" data-id="${esc(p.id)}">${T('削除', 'Delete')}</button>` : ''}
