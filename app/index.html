@@ -111,6 +111,12 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
 .kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 14px; }
 @media (max-width: 560px) { .kv { grid-template-columns: 1fr; gap: 0 12px; } .kv dt { margin-top: 8px; } }
 .kv dt { color: var(--sub); } .kv dd { margin: 0; word-break: break-all; }
+/* 切り替えスイッチ（TikTokの「商用コンテンツの開示」など。中身はチェックボックス・初期状態はオフ） */
+.switch input { appearance: none; -webkit-appearance: none; width: 36px; height: 20px; border-radius: 999px; background: #c9ced8; position: relative; margin: 0; flex: none; cursor: pointer; transition: background .15s; }
+.switch input::before { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked { background: var(--brand); }
+.switch input:checked::before { transform: translateX(16px); }
+.switch input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 </style><script>
   (function () {
     var l; try { l = localStorage.getItem('lang'); } catch (e) {}
@@ -127,7 +133,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
 <div id="app"></div>
 <div id="toast"></div>
 <noscript><p style="padding:24px">Camys Studio を使うには JavaScript を有効にしてください。 / Please enable JavaScript to use Camys Studio.</p></noscript>
-<script>window.CAMYS = {"gasUrl":"https://script.google.com/macros/s/AKfycbxnwKMoES3IaLOrYaS-QJwF-0dg9t2raKYyXEuwnQLV96aNIJrJS9cK0AoIlmnGweoR/exec","operator":"株式会社Camys","contact":"popokaira1220@gmail.com","site":"https://camys-studio.github.io"};</script>
+<script>window.CAMYS = {"gasUrl":"https://script.google.com/macros/s/AKfycbxnwKMoES3IaLOrYaS-QJwF-0dg9t2raKYyXEuwnQLV96aNIJrJS9cK0AoIlmnGweoR/exec","operator":"株式会社Camys","operatorEn":"Camys Inc.","contact":"popokaira1220@gmail.com","site":"https://camys-studio.github.io"};</script>
 
 <script>// 裏方（public/gas）から日本語で届く「接続の結果」「投稿の結果」「記録」「待っている理由」を、英語表示のときに英語にする。
 // 裏方は日本語の文だけを返す（GASを変えずに済むよう、画面の側で訳す）。訳せない文はそのまま返す。
@@ -159,10 +165,14 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
     'このアカウントの1日の投稿数の上限に達しました。時間をおいて「やり直す」を押してください': 'This account has reached its daily posting limit. Please click "Retry" later.',
     'このアカウントはTikTokから投稿を止められています': 'This account has been restricted from posting by TikTok.',
     'TikTok側の1日の利用者数の上限に達しました。時間をおいて「やり直す」を押してください': 'TikTok\'s daily user limit has been reached. Please click "Retry" later.',
+    '動画の受け渡し用のURLがTikTokで確認されていません。時間をおいて「やり直す」を押してください（続くときは運営者にお知らせください）': 'The video transfer URL has not been verified by TikTok. Please click "Retry" later (contact us if this continues).',
+    'TikTokから投稿の番号が返ってきませんでした': 'TikTok did not return a publish ID.',
     // 待っている理由
     '予定時刻まで待機': 'Waiting for the scheduled time',
     // 記録
     '動画の送信完了。TikTok側の処理待ち': 'Video sent. Waiting for TikTok to process it',
+    'TikTokが動画を取りに来ています。TikTok側の処理待ち': 'TikTok is fetching the video. Waiting for TikTok to process it',
+    '予定の時刻を大きく過ぎたので、送らずに止めました': 'Stopped without sending because it was long past the scheduled time',
     '投稿完了': 'Posted',
     '予約を削除しました': 'Deleted a scheduled post',
     '登録しました（利用規約とプライバシーポリシーに同意）': 'Signed up (agreed to the Terms of Service and Privacy Policy)',
@@ -192,6 +202,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
     [/^接続しました（([\s\S]*)）$/, m => `Connected (${m[1]})`],
     [/^接続を外しました（([\s\S]*)）$/, m => `Disconnected (${m[1]})`],
     [/^予約しました（(.+)・([^・]+)）$/, m => `Scheduled (${m[1]}, ${m[2] === 'すぐ' ? 'now' : m[2]})`],
+    [/^予定の時刻から(\d+)時間を過ぎたので、送るのを止めました。送るなら「やり直す」を押してください$/, m => `Stopped because it is more than ${m[1]} hours past the scheduled time. Click "Retry" to send it now.`],
     [/^エラー: ([\s\S]*)$/, m => `Error: ${toEn(m[1])}`],
   ];
   function toEn(s) {
@@ -305,7 +316,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
       ${withTabs ? `<div class="wrap"><div class="app-tabs" id="tabs">${tabsHtml()}</div></div>` : ''}
       <main class="wrap app">${inner}</main>
       <footer class="bottom"><div class="wrap">
-        <span>© 2026 Camys Studio — ${T('運営：', 'Operated by ')}${esc(C.operator || '')}</span>
+        <span>© 2026 Camys Studio — ${T('運営：', 'Operated by ')}${esc(T(C.operator || '', C.operatorEn || C.operator || ''))}</span>
         <a href="/terms-of-service/">${T('利用規約', 'Terms of Service')}</a>
         <a href="/privacy-policy/">${T('プライバシーポリシー', 'Privacy Policy')}</a>
         <a href="/#contact">${T('お問い合わせ', 'Contact')}</a>
@@ -385,7 +396,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
         <p>${T('Camys Studio の利用規約とプライバシーポリシーをご確認ください。要点は次のとおりです。', 'Please review the Camys Studio Terms of Service and Privacy Policy. In short:')}</p>
         <ul class="points">
           <li>${T('無料でご利用いただけます（1日', 'The service is free (up to ')}${(S.cfg && S.cfg.limits.perDay) || 5}${T('本まで、動画は', ' posts per day, videos up to ')}${(S.cfg && S.cfg.limits.maxVideoMb) || 500}${T('MBまで）。', ' MB).')}</li>
-          <li>${T('つなげるのは、あなたが所有・管理しているSNSアカウントだけです。投稿の内容・公開範囲・日時はあなたが決めます。', 'Connect only accounts you own or manage. You decide the content, privacy level and time of every post.')}</li>
+          <li>${T('つなげるのは、あなた自身のSNSアカウントだけです。投稿の内容・公開範囲・日時はあなたが決めます。', 'Connect only your own accounts. You decide the content, privacy level and time of every post.')}</li>
           <li>${T('動画は投稿が終わってから3日以内に削除します。広告には使いません。', 'Videos are deleted within 3 days after posting. We never use your data for advertising.')}</li>
           <li>${T('「アカウント」画面からいつでも退会でき、データはすべて削除されます。', 'You can delete your account and all your data at any time from the Account screen.')}</li>
         </ul>
@@ -452,6 +463,15 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
   }
 
   // ----- 予約一覧 -----
+  // TikTokの予約に、選んだ設定を全部出す（公式：何が投稿されるかを本人が十分に分かって決められること）
+  function ttSettingsText(t) {
+    const on = v => (v ? T('オン', 'On') : T('オフ', 'Off'));
+    const disc = t.branded && t.yourBrand ? T('自社ブランド・ブランドコンテンツ', 'Your brand, Branded content') : t.branded ? T('ブランドコンテンツ', 'Branded content') : t.yourBrand ? T('自社ブランド', 'Your brand') : T('なし', 'None');
+    return esc([
+      `${T('コメント', 'Comment')}: ${on(t.comment)}`, `${T('デュエット', 'Duet')}: ${on(t.duet)}`, `${T('ステッチ', 'Stitch')}: ${on(t.stitch)}`,
+      `${T('商用コンテンツの開示', 'Content disclosure')}: ${disc}`, `${T('AIで作った動画', 'AI-generated')}: ${on(t.aigc)}`,
+    ].join(T('・', ' · ')));
+  }
   function postsHtml() {
     const d = S.data;
     const open = ['waiting', 'sending', 'processing', 'scheduled', 'error'];
@@ -469,6 +489,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
         </div>
         <div class="ttl" style="margin-top:6px">${esc(p.platform === 'youtube' && p.ytTitle ? p.ytTitle : p.fileName)}</div>
         ${p.platform === 'tiktok' && p.ttPrivacy ? `<div class="muted small">${T('公開範囲：', 'Privacy: ')}${esc(TT_PRIVACY()[p.ttPrivacy] || p.ttPrivacy)}</div>` : ''}
+        ${p.platform === 'tiktok' && p.tt ? `<div class="muted small">${ttSettingsText(p.tt)}</div>` : ''}
         ${p.caption ? `<div class="cap">${esc(p.caption)}</div>` : ''}
         ${p.status === 'processing' && p.platform === 'tiktok' ? `<div class="note muted">${esc(TT_PROCESSING())}</div>`
           : p.memo ? `<div class="note ${p.status === 'error' ? 'err' : 'muted'}">${linkify(tr(p.memo))}</div>` : p.waitReason ? `<div class="note muted">${esc(tr(p.waitReason))}</div>` : ''}
@@ -481,7 +502,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
     return `
       <div class="row" style="margin-bottom:12px"><div class="chips grow" style="margin:0">${chips}</div>
         <button class="btn sm" data-act="goNew">＋ ${T('新しく予約', 'New post')}</button></div>
-      <div class="muted small" style="margin-bottom:10px">${T(`今日の予約 ${lim.today} / ${lim.perDay} 本（投稿先ごとに1本）`, `Today: ${lim.today} / ${lim.perDay} posts (each destination counts as one)`)}</div>
+      <div class="muted small" style="margin-bottom:10px">${T(`今日の予約 ${lim.today} / ${lim.perDay} 本（投稿先ごとに1本）。送る前の予約は、いつでも削除できます。`, `Today: ${lim.today} / ${lim.perDay} posts (each destination counts as one). You can delete any post before it is sent.`)}</div>
       ${cards || `<div class="empty">${S.filter === 'open' ? T('これから送る予約はありません。「新しく予約」から追加できます。', 'No upcoming posts. Create one from "New post".') : T('まだありません。', 'Nothing yet.')}</div>`}`;
   }
 
@@ -518,7 +539,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
         <div style="margin-top:12px"><button class="btn" data-act="connect" data-pf="${id}">＋ ${T(`${PF_LABEL[id]}をつなぐ`, `Connect ${PF_LABEL[id]}`)}</button></div>
       </div>`;
     }).join('');
-    return `<p class="muted" style="margin-top:0">${T('投稿するSNSアカウントをつなぎます。つなげるのは、あなたが所有・管理しているアカウントだけです。', 'Connect the accounts you want to post to. Only connect accounts you own or manage.')}</p>${cards}`;
+    return `<p class="muted" style="margin-top:0">${T('投稿するSNSアカウントをつなぎます。つなげるのは、あなた自身のアカウントだけです。', 'Connect the accounts you want to post to. Only connect your own accounts.')}</p>${cards}`;
   }
 
   // ----- アカウント -----
@@ -857,14 +878,17 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
         <label><input type="checkbox" data-keep="ttStitch" ${c.stitchDisabled ? 'disabled' : ''}> ${T('ステッチ', 'Stitch')}${c.stitchDisabled ? off : ''}</label>
       </div>
       <label class="f">${T('商用コンテンツの開示', 'Disclose video content')}</label>
-      <div class="checks"><label><input type="checkbox" data-keep="ttCommercial"> ${T('この動画は商品・サービス・ブランドを宣伝しています', 'This video promotes goods, services or a brand')}</label></div>
+      <div class="checks"><label class="switch"><input type="checkbox" role="switch" data-keep="ttCommercial"> ${T('この動画は商品・サービス・ブランドを宣伝しています', 'This video promotes goods, services or a brand')}</label></div>
       <div id="ttCommercialBox" style="display:none;margin-left:22px">
         <div class="checks" style="display:flex;flex-direction:column;align-items:flex-start">
           <label><input type="checkbox" data-keep="ttYourBrand"> ${T('自社ブランド（Your brand）', 'Your brand')} <span class="muted">${T('自分や自社の宣伝', 'Promoting yourself or your own business')}</span></label>
           <label><input type="checkbox" data-keep="ttBranded"> ${T('ブランドコンテンツ（Branded content）', 'Branded content')} <span class="muted">${T('他社から依頼・報酬を受けた宣伝', 'Promoting another brand or a third party')}</span></label>
         </div>
         <div class="muted small" id="ttCommercialNote" style="margin-top:6px"></div>
-      </div>`;
+      </div>
+      <label class="f">${T('AIで作った動画', 'AI-generated content')} <span class="muted">${T('（任意・初期状態はオフ）', '(optional, off by default)')}</span></label>
+      <div class="checks"><label class="switch"><input type="checkbox" role="switch" data-keep="ttAigc"> ${T('この動画はAIで作りました', 'This video was made with AI')}</label></div>
+      <div class="muted small">${T('オンにすると、TikTokで「Creator labeled as AI-generated」と表示されます。', 'When on, TikTok shows "Creator labeled as AI-generated" on the video.')}</div>`;
   }
   function renderTtBox() {
     const box = $('ttBox');
@@ -911,6 +935,15 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
       `「予約する」を押すと、TikTokの${branded ? bc + 'と' : ''}${music}に同意したことになります。投稿後、TikTokに反映されるまで数分かかることがあります。`,
       `By posting, you agree to TikTok's ${branded ? bc + ' and ' : ''}${music}. It may take a few minutes for your post to appear on TikTok.`);
     consent.style.display = '';
+  }
+
+  /** 取り直したクリエイター情報で、今の選び方がもう使えないか */
+  function ttChanged(c) {
+    if (!c || !c.canPost) return true;
+    if (!(c.privacyOptions || []).includes(keepVal('ttPrivacy'))) return true;
+    if ((c.commentDisabled && keepVal('ttComment')) || (c.duetDisabled && keepVal('ttDuet')) || (c.stitchDisabled && keepVal('ttStitch'))) return true;
+    if (c.maxDurationSec && S.fileSec > c.maxDurationSec) return true;
+    return false;
   }
 
   // ----- 動画のアップロード（まずブラウザからドライブへ直接、だめなら裏方経由） -----
@@ -1012,6 +1045,14 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
       if (c.maxDurationSec && S.fileSec > c.maxDurationSec) throw new Error(T(`TikTokに投稿できるのは${c.maxDurationSec}秒までです`, `TikTok allows up to ${c.maxDurationSec} seconds for this account`));
       if (!keepVal('ttPrivacy')) throw new Error(T('TikTokの公開範囲を選んでください', 'Choose who can view this video on TikTok'));
       if (keepVal('ttCommercial') && !keepVal('ttYourBrand') && !keepVal('ttBranded')) throw new Error(T('商用コンテンツの開示で「自社ブランド」か「ブランドコンテンツ」を選んでください', 'Select "Your brand" or "Branded content"'));
+      // 押した時点のアカウントの状態を取り直す。選んだ内容がもう使えなければ、描き直して選び直してもらう
+      const fresh = await api('ttCreatorInfo', { aid: keepVal('acc_tiktok') });
+      if (ttChanged(fresh)) {
+        S.tt = { aid: keepVal('acc_tiktok'), info: fresh };
+        renderTtBox();
+        throw new Error(T('TikTokアカウントの状態が変わりました。内容を確かめて、もう一度「予約する」を押してください', 'Your TikTok account settings have changed. Please review the form and click "Schedule post" again.'));
+      }
+      S.tt.info = fresh;
     }
     const ytTitle = keepVal('ytTitle').trim() || $('fBody').value.trim().split('\n')[0].slice(0, 100);
     if (ids.includes('youtube') && !ytTitle) throw new Error(T('YouTubeのタイトルを入れてください', 'Please enter a YouTube title'));
@@ -1023,7 +1064,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
       body: $('fBody').value, hashtags: $('fTags').value, scheduledAt: when,
       tiktok: {
         privacy: keepVal('ttPrivacy'), allowComment: keepVal('ttComment'), allowDuet: keepVal('ttDuet'), allowStitch: keepVal('ttStitch'),
-        commercial: keepVal('ttCommercial'), yourBrand: keepVal('ttYourBrand'), branded: keepVal('ttBranded'), agreed: ids.includes('tiktok'),
+        commercial: keepVal('ttCommercial'), yourBrand: keepVal('ttYourBrand'), branded: keepVal('ttBranded'), aigc: keepVal('ttAigc'), agreed: ids.includes('tiktok'),
       },
       youtube: { title: ytTitle, privacy: keepVal('ytPrivacy') || 'public', madeForKids: keepVal('ytKids') },
       cover: { mode: S.cover },
@@ -1062,6 +1103,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
         <label class="f">${keyName}</label><input type="text" data-k="${keyName}" value="${esc(s[keyName] || '')}" autocomplete="off">
         <label class="f">${secretName} <span class="muted">${s.hasSecret ? T('（登録済み）', '(set)') : T('（未登録）', '(not set)')}</span></label><input type="text" data-k="${secretName}" value="" placeholder="${T('変えるときだけ入力', 'Enter only to change')}" autocomplete="off">
         <label class="f">${T('戻り先（任意）', 'Redirect URI (optional)')} <span class="muted">${esc(p.redirectUri)}</span></label><input type="text" data-k="redirectUri" value="" placeholder="${T('空なら上のURL', 'Blank = URL above')}">
+        ${p.id === 'tiktok' ? relayHtml(s) : ''}
       </div>`;
     }).join('');
     const c = a.counts;
@@ -1091,17 +1133,29 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
         ${field('MAX_VIDEO_MB', T('動画の上限（MB）', 'Max video size (MB)'))}
         ${field('MAX_ACCOUNTS_PER_PF', T('1つのSNSにつなげる数', 'Accounts per platform'))}
         ${field('MAX_USERS', T('登録できる人数', 'Max users'), T('空なら 500', 'Default 500'))}
+        ${field('MAX_LATE_HOURS', T('遅れた予約を止めるまでの時間（時間・0で止めない）', 'Stop posts this many hours late (0 = never)'))}
         ${field('ADMIN_EMAILS', T('運営者のメール（カンマ区切り）', 'Admin emails (comma separated)'))}
       </div>
       ${pfs}
       <div class="row" style="justify-content:flex-end"><button class="btn" data-act="adminSave">${T('保存', 'Save')}</button></div>`;
+  }
+  // TikTokの動画の渡し方（中継＝PULL_FROM_URL ／ 今まで＝FILE_UPLOAD）。中継は public/relay（Cloudflare Workers）
+  function relayHtml(s) {
+    return `
+      <label class="f">${T('動画の渡し方', 'Video transfer')} <span class="badge ${s.transfer === 'pull' ? 'b-done' : 'b-waiting'}">${s.transfer === 'pull' ? T('中継（PULL_FROM_URL）', 'Relay (PULL_FROM_URL)') : T('アップロード（FILE_UPLOAD）', 'Upload (FILE_UPLOAD)')}</span></label>
+      <select data-k="relayOn"><option value="off" ${s.relayOn ? '' : 'selected'}>${T('中継を使わない', 'Do not use the relay')}</option><option value="on" ${s.relayOn ? 'selected' : ''}>${T('中継を使う（URLと合言葉がそろったときだけ）', 'Use the relay (only when the URL and secret are set)')}</option></select>
+      <label class="f">${T('中継のURL', 'Relay URL')} <span class="muted">TT_RELAY_URL</span></label><input type="text" data-k="relayUrl" value="${esc(s.relayUrl || '')}" placeholder="https://camys-media.xxxx.workers.dev" autocomplete="off">
+      <label class="f">${T('中継の合言葉', 'Relay secret')} <span class="muted">${s.hasRelaySecret ? T('（作成済み）', '(set)') : T('（未作成）', '(not set)')}</span></label>
+      <div class="row"><button class="btn sm ghost" data-act="relaySecret" data-has="${s.hasRelaySecret ? 1 : 0}">${s.hasRelaySecret ? T('合言葉を作り直す', 'Create a new secret') : T('合言葉を作る', 'Create secret')}</button>
+        <span class="muted small">${T('作った合言葉はこの1回だけ表示します。Cloudflareの RELAY_SECRET に貼ってください', 'Shown only once. Paste it into RELAY_SECRET on Cloudflare')}</span></div>
+      <input type="text" id="relaySecretOut" readonly style="display:none;margin-top:8px" autocomplete="off">`;
   }
   function adminPayload() {
     const out = { settings: {} };
     document.querySelectorAll('[data-admin]').forEach(el => { out.settings[el.dataset.admin] = el.value; });
     document.querySelectorAll('[data-pfset]').forEach(box => {
       const o = {};
-      box.querySelectorAll('[data-k]').forEach(el => { if (el.value !== '' || el.dataset.k === 'state' || /Key$|Id$/.test(el.dataset.k)) o[el.dataset.k] = el.value; });
+      box.querySelectorAll('[data-k]').forEach(el => { if (el.value !== '' || ['state', 'relayOn', 'relayUrl'].includes(el.dataset.k) || /Key$|Id$/.test(el.dataset.k)) o[el.dataset.k] = el.value; });
       out[box.dataset.pfset] = o;
     });
     return out;
@@ -1156,6 +1210,15 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
       return busy(b, async () => { await api('deleteMe', { confirm: 'DELETE' }); setSession(''); renderLogin(T('退会しました。ご利用ありがとうございました。データはすべて削除しました。', 'Your account and data have been deleted. Thank you for using Camys Studio.')); });
     }
     if (act === 'runNow') return busy(b, async () => { toast(T('実行しています…', 'Running…')); const r = await api('adminRun'); toast(r.result || T('送るものはありませんでした', 'Nothing to send')); loadAdmin(); });
+    if (act === 'relaySecret') {
+      if (b.dataset.has === '1' && !confirm(T('作り直すと、今の合言葉は使えなくなります（Cloudflareの側も貼り直すまで中継が止まります）。作り直しますか？', 'The current secret will stop working (the relay stops until you update it on Cloudflare). Continue?'))) return;
+      return busy(b, async () => {
+        const r = await api('adminRelaySecret');
+        S.admin = r.state; $('view').innerHTML = adminHtml();
+        const out = $('relaySecretOut'); out.value = r.secret; out.style.display = ''; out.select();
+        toast(T('合言葉を作りました。Cloudflareに貼ったら、この画面を閉じてください', 'Secret created. Paste it into Cloudflare, then leave this screen'));
+      });
+    }
     if (act === 'adminSave') return busy(b, async () => { S.admin = await api('adminSave', adminPayload()); $('view').innerHTML = adminHtml(); S.cfg = null; toast(T('保存しました', 'Saved')); });
   });
   document.addEventListener('change', e => {

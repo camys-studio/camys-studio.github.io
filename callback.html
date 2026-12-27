@@ -96,10 +96,14 @@
     'このアカウントの1日の投稿数の上限に達しました。時間をおいて「やり直す」を押してください': 'This account has reached its daily posting limit. Please click "Retry" later.',
     'このアカウントはTikTokから投稿を止められています': 'This account has been restricted from posting by TikTok.',
     'TikTok側の1日の利用者数の上限に達しました。時間をおいて「やり直す」を押してください': 'TikTok\'s daily user limit has been reached. Please click "Retry" later.',
+    '動画の受け渡し用のURLがTikTokで確認されていません。時間をおいて「やり直す」を押してください（続くときは運営者にお知らせください）': 'The video transfer URL has not been verified by TikTok. Please click "Retry" later (contact us if this continues).',
+    'TikTokから投稿の番号が返ってきませんでした': 'TikTok did not return a publish ID.',
     // 待っている理由
     '予定時刻まで待機': 'Waiting for the scheduled time',
     // 記録
     '動画の送信完了。TikTok側の処理待ち': 'Video sent. Waiting for TikTok to process it',
+    'TikTokが動画を取りに来ています。TikTok側の処理待ち': 'TikTok is fetching the video. Waiting for TikTok to process it',
+    '予定の時刻を大きく過ぎたので、送らずに止めました': 'Stopped without sending because it was long past the scheduled time',
     '投稿完了': 'Posted',
     '予約を削除しました': 'Deleted a scheduled post',
     '登録しました（利用規約とプライバシーポリシーに同意）': 'Signed up (agreed to the Terms of Service and Privacy Policy)',
@@ -129,6 +133,7 @@
     [/^接続しました（([\s\S]*)）$/, m => `Connected (${m[1]})`],
     [/^接続を外しました（([\s\S]*)）$/, m => `Disconnected (${m[1]})`],
     [/^予約しました（(.+)・([^・]+)）$/, m => `Scheduled (${m[1]}, ${m[2] === 'すぐ' ? 'now' : m[2]})`],
+    [/^予定の時刻から(\d+)時間を過ぎたので、送るのを止めました。送るなら「やり直す」を押してください$/, m => `Stopped because it is more than ${m[1]} hours past the scheduled time. Click "Retry" to send it now.`],
     [/^エラー: ([\s\S]*)$/, m => `Error: ${toEn(m[1])}`],
   ];
   function toEn(s) {
