@@ -261,6 +261,8 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
   // 裏方から日本語で届く結果の文（接続・投稿の結果・記録・エラー）を、英語表示なら英語に（src/msg_en.js）
   const tr = s => (L() === 'en' && window.CAMYS_EN ? window.CAMYS_EN(s) : s);
   const errMsg = e => tr(String((e && e.message) || e).replace(/^Error:\s*/, ''));
+  // TikTokの許可画面は、Chromeの言葉ではなくURLの lang で変わる（12/28確認）。いまの表示の言葉に合わせる
+  const withLang = u => { const x = new URL(u); x.searchParams.set('lang', T('ja', 'en')); return x.toString(); };
   function fmt(ms, withYear) {
     if (!ms) return '';
     const d = new Date(ms), z = n => String(n).padStart(2, '0');
@@ -1188,7 +1190,7 @@ main.app { padding-top: 16px; padding-bottom: 48px; }
     }
     if (act === 'goNew') return setTab('new');
     if (act === 'goAccounts') return setTab('accounts');
-    if (act === 'connect') return busy(b, async () => { const r = await api('connectLink', { platform: b.dataset.pf, reconnect: !!b.dataset.re }); location.assign(r.url); });
+    if (act === 'connect') return busy(b, async () => { const r = await api('connectLink', { platform: b.dataset.pf, reconnect: !!b.dataset.re }); location.assign(b.dataset.pf === 'tiktok' ? withLang(r.url) : r.url); });
     if (act === 'check') return busy(b, async () => { const d = await api('checkAccount', { platform: b.dataset.pf, aid: b.dataset.aid }); S.data = d; renderTab(); toast(tr(d.check.message), !d.check.ok); });
     if (act === 'disconnect') {
       if (!confirm(T(`「${b.dataset.name}」の接続を外しますか？（TikTok側の許可も取り消します）`, `Disconnect "${b.dataset.name}"? (This also revokes the authorization on the platform.)`))) return;
