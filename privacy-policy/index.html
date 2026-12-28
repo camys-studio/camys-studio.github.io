@@ -101,6 +101,7 @@
   <p>TikTokのフォロワーや他の利用者の情報を集めることはありません。</p>
   <h2>4. 保存場所と保存期間</h2>
   <p>情報は、Google LLC が提供するクラウド（Google Apps Script・Googleドライブ・Googleスプレッドシート）に保存します。保存先には日本国外のサーバーが含まれます。</p>
+  <p>TikTokへ投稿するときは、動画を Cloudflare, Inc. の Cloudflare Workers で動く当社の中継を通してTikTokへ渡します。中継は、TikTokが動画を取りに来たときにGoogleドライブから流すだけで、動画を保存しません。中継のURLには署名と有効期限（90分）を付けています。</p>
   <ul>
     <li>動画とサムネイル画像：投稿が終わってから3日以内、予約に使わなかったものは1日以内に削除します</li>
     <li>予約と利用の記録：送信が終わってから30日で削除します</li>
@@ -152,6 +153,7 @@
   <p>We do not collect information about your followers or other TikTok users.</p>
   <h2>4. Storage and retention</h2>
   <p>Information is stored on cloud services provided by Google LLC (Google Apps Script, Google Drive and Google Sheets), which include servers outside Japan.</p>
+  <p>When you post to TikTok, your video is passed to TikTok through our relay running on Cloudflare Workers (Cloudflare, Inc.). The relay only streams the video from Google Drive when TikTok fetches it and does not store it. Each relay link is signed and expires after 90 minutes.</p>
   <ul>
     <li>Videos and cover images: deleted within 3 days after posting, or within 1 day if not used in a schedule</li>
     <li>Schedules and activity records: deleted 30 days after posting</li>
